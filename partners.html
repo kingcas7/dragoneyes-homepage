@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파트너보기 — 드래곤아이즈 주식회사</title>
+<meta name="description" content="드래곤아이즈 전국 총판·파트너 네트워크를 권역별로 확인하세요.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+.pmap-wrap { display: grid; grid-template-columns: 340px 1fr; gap: 30px; align-items: start; }
+@media (max-width: 760px) { .pmap-wrap { grid-template-columns: 1fr; } }
+
+/* ── 시·도 지도 (블록형, 17개 광역지자체 — 실제 지리 배치) ── */
+.kmap { position: relative; width: 100%; max-width: 340px; aspect-ratio: 320/520; margin: 0 auto; }
+.kmap .rg {
+  position: absolute; border: 0; border-radius: 10px; cursor: pointer;
+  background: #e8f4ef; color: var(--navy); font-weight: 700; font-size: .72rem;
+  font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; transition: background .12s, color .12s, transform .12s; line-height: 1.2; padding: 2px;
+}
+.kmap .rg:hover { background: #d2e9de; transform: scale(1.04); z-index: 2; }
+.kmap .rg.has { background: #bfe0d0; }
+.kmap .rg.on { background: var(--navy); color: #fff; }
+.kmap .rg .n {
+  position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .62rem; font-weight: 800; color: #fff; background: #2E8B6A;
+  border-radius: 20px; padding: 0 5px; border: 2px solid #fff; z-index: 3;
+}
+.kmap .rg.on .n { background: #B7791F; }
+
+/* ── 총판 선택 ── */
+.dist-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
+.dist-row button {
+  border: 1.5px solid var(--line); background: #fff; border-radius: 10px; cursor: pointer;
+  padding: 10px 18px; font-size: .85rem; font-weight: 700; color: var(--ink); font-family: inherit;
+}
+.dist-row button:hover { border-color: var(--green); color: var(--green); }
+.dist-row button.on { background: var(--green); border-color: var(--green); color: #fff; }
+.dist-row button .cnt { font-weight: 600; font-size: .72rem; opacity: .75; margin-left: 4px; }
+
+/* ── 명단 ── */
+.plist { display: flex; flex-direction: column; gap: 10px; }
+.pcard { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: #fff;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pcard .nm { font-weight: 700; color: var(--navy); font-size: .95rem; }
+.pcard .badge { font-size: .68rem; font-weight: 700; border-radius: 20px; padding: 3px 10px; }
+.badge.dist   { background: #16324F; color: #fff; }
+.badge.direct { background: #B7791F; color: #fff; }
+.badge.ptn    { background: #e8f4ef; color: #2E8B6A; }
+.pcard .loc { color: var(--body); font-size: .82rem; }
+.pcard .under { color: #94a3b8; font-size: .76rem; margin-left: auto; }
+.empty { color: var(--body); background: var(--bg-alt); border-radius: 10px; padding: 26px; text-align: center; font-size: .9rem; }
+.note { color: #b7791f; background: #faf1df; border-radius: 10px; padding: 12px 16px; font-size: .82rem; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="back" href="index.html" onclick="if(history.length>1){history.back();return false;}">&#8592; 뒤로가기</a>
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="DragonEyes"></a>
+    <ul>
+      <li><a href="index.html">홈</a></li>
+      <li><a href="about.html">회사소개</a></li>
+      <li><a href="https://dragoneyes-production.up.railway.app/?portal=1" title="직원·파트너 전용">로그인</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Partners</div>
+    <h2>전국 총판·파트너 네트워크</h2>
+    <div class="note">⚠️ 아래 명단은 페이지 구성 확인용 <b>예시</b>입니다. 파트너 계약 확정 후 실제 명단으로 교체됩니다.</div>
+
+    <div class="pmap-wrap">
+      <div>
+        <div class="kmap" id="kmap">
+          <button class="rg" data-rg="인천" style="left:6%;  top:12%; width:17%; height:8%;">인천</button>
+          <button class="rg" data-rg="서울" style="left:26%; top:9%;  width:16%; height:8%;">서울</button>
+          <button class="rg" data-rg="경기" style="left:24%; top:19%; width:27%; height:9%;">경기</button>
+          <button class="rg" data-rg="강원" style="left:54%; top:6%;  width:39%; height:15%;">강원</button>
+          <button class="rg" data-rg="충남" style="left:5%;  top:31%; width:18%; height:12%;">충남</button>
+          <button class="rg" data-rg="세종" style="left:26%; top:31%; width:13%; height:7%;">세종</button>
+          <button class="rg" data-rg="충북" style="left:42%; top:28%; width:23%; height:12%;">충북</button>
+          <button class="rg" data-rg="대전" style="left:26%; top:40%; width:13%; height:7%;">대전</button>
+          <button class="rg" data-rg="경북" style="left:68%; top:24%; width:26%; height:19%;">경북</button>
+          <button class="rg" data-rg="전북" style="left:10%; top:51%; width:25%; height:10%;">전북</button>
+          <button class="rg" data-rg="대구" style="left:60%; top:46%; width:15%; height:8%;">대구</button>
+          <button class="rg" data-rg="울산" style="left:80%; top:48%; width:14%; height:8%;">울산</button>
+          <button class="rg" data-rg="경남" style="left:52%; top:57%; width:24%; height:12%;">경남</button>
+          <button class="rg" data-rg="부산" style="left:80%; top:59%; width:14%; height:8%;">부산</button>
+          <button class="rg" data-rg="광주" style="left:8%;  top:64%; width:14%; height:7%;">광주</button>
+          <button class="rg" data-rg="전남" style="left:10%; top:74%; width:28%; height:12%;">전남</button>
+          <button class="rg" data-rg="제주" style="left:7%;  top:91%; width:16%; height:6%;">제주</button>
+        </div>
+        <p style="text-align:center; color:var(--body); font-size:.8rem; margin-top:10px;">시·도를 클릭하면 해당 지역 명단이 표시됩니다 (17개 광역지자체)</p>
+      </div>
+
+      <div>
+        <div style="font-weight:700; color:var(--navy); font-size:.92rem; margin-bottom:4px;">총판·다이렉트 파트너별 보기</div>
+        <div class="dist-row" id="distRow"></div>
+        <div class="plist" id="plist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="about.html">회사소개</a>
+      <a href="terms.html">이용약관</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="refund.html">결제·환불정책</a>
+    </div>
+    <p>드래곤아이즈 주식회사 | 대표이사 정미옥 | 사업자등록번호 238-86-03926</p>
+    <p>서울특별시 동작구 시흥대로 606, 오피스동 411호 (신대방동, 동작 협성휴포레 시그니처) | 070-5100-0994 | support@dragoneyes.co.kr</p>
+    <p>© 2026 DragonEyes Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// ── 파트너 데이터 (예시 — 계약 확정 시 이 배열만 교체) ──
+// type: dist(총판) / direct(다이렉트 파트너) / ptn(파트너)  · parent: 소속 총판명
+// region: 17개 광역지자체명 (서울/부산/대구/인천/광주/대전/울산/세종/경기/강원/충북/충남/전북/전남/경북/경남/제주)
+const PARTNERS = [
+  { name: "총판 A (예시)",          type: "dist",   region: "서울", loc: "강남구" },
+  { name: "파트너 A-1 (예시)",      type: "ptn",    region: "경기", loc: "수원시", parent: "총판 A (예시)" },
+  { name: "파트너 A-2 (예시)",      type: "ptn",    region: "대전", loc: "서구",   parent: "총판 A (예시)" },
+  { name: "총판 B (예시)",          type: "dist",   region: "부산", loc: "해운대구" },
+  { name: "파트너 B-1 (예시)",      type: "ptn",    region: "대구", loc: "수성구", parent: "총판 B (예시)" },
+  { name: "다이렉트 파트너 C (예시)", type: "direct", region: "광주", loc: "북구" },
+];
+
+const TYPE_LABEL = { dist: "총판", direct: "다이렉트 파트너", ptn: "파트너" };
+let selRegion = null, selDist = null;
+
+function counts() {
+  const byDist = {};
+  PARTNERS.forEach(p => {
+    const key = p.type === "ptn" ? p.parent : p.name;
+    byDist[key] = (byDist[key] || 0) + 1;
+  });
+  return byDist;
+}
+
+function renderDistRow() {
+  const row = document.getElementById("distRow");
+  const heads = PARTNERS.filter(p => p.type === "dist" || p.type === "direct");
+  const c = counts();
+  let html = `<button class="${selDist===null?'on':''}" onclick="pickDist(null)">전체</button>`;
+  heads.forEach(h => {
+    html += `<button class="${selDist===h.name?'on':''}" onclick="pickDist('${h.name.replace(/'/g,"\\'")}')">`
+          + `${h.name}<span class="cnt">${c[h.name]||1}</span></button>`;
+  });
+  row.innerHTML = html;
+}
+
+function renderList() {
+  const el = document.getElementById("plist");
+  let rows = PARTNERS;
+  if (selRegion) rows = rows.filter(p => p.region === selRegion);
+  if (selDist)   rows = rows.filter(p => p.name === selDist || p.parent === selDist);
+  if (!rows.length) {
+    el.innerHTML = `<div class="empty">해당 조건의 파트너가 아직 없습니다.<br>파트너 모집 중 — 제휴 문의: support@dragoneyes.co.kr</div>`;
+    return;
+  }
+  el.innerHTML = rows.map(p =>
+    `<div class="pcard"><span class="nm">${p.name}</span>`
+    + `<span class="badge ${p.type}">${TYPE_LABEL[p.type]}</span>`
+    + `<span class="loc">${p.region} · ${p.loc}</span>`
+    + (p.parent ? `<span class="under">${p.parent} 소속</span>` : "")
+    + `</div>`).join("");
+}
+
+function renderMap() {
+  // 지도 타일 위 파트너 수 뱃지 (총판 선택 시 해당 소속 기준으로 갱신)
+  let rows = PARTNERS;
+  if (selDist) rows = rows.filter(p => p.name === selDist || p.parent === selDist);
+  const byRegion = {};
+  rows.forEach(p => { byRegion[p.region] = (byRegion[p.region] || 0) + 1; });
+  document.querySelectorAll(".kmap .rg").forEach(b => {
+    const n = byRegion[b.dataset.rg] || 0;
+    let badge = b.querySelector(".n");
+    if (n > 0) {
+      if (!badge) { badge = document.createElement("span"); badge.className = "n"; b.appendChild(badge); }
+      badge.textContent = n;
+      b.classList.add("has");
+    } else {
+      if (badge) badge.remove();
+      b.classList.remove("has");
+    }
+  });
+}
+
+function pickDist(name) { selDist = name; renderDistRow(); renderMap(); renderList(); }
+
+document.querySelectorAll(".kmap .rg").forEach(b => {
+  b.addEventListener("click", () => {
+    const rg = b.dataset.rg;
+    selRegion = (selRegion === rg) ? null : rg;   // 같은 권역 재클릭 = 해제
+    document.querySelectorAll(".kmap .rg").forEach(x => x.classList.toggle("on", x.dataset.rg === selRegion));
+    renderList();
+  });
+});
+
+renderDistRow();
+renderMap();
+renderList();
+</script>
+
+</body>
+</html>
