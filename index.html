@@ -1,84 +1,422 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>드래곤아이즈 주식회사 — AI Agent 전문기업</title>
-<meta name="description" content="드래곤아이즈 주식회사는 AI Agent 전문기업입니다. 온라인 아동·청소년 안전 'AI Agent DragonEyes'와 농수산 유통구조 혁신 'Smart AI Agent K-Chain'을 만듭니다.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=5">
-<style>
-.landing { min-height: calc(100vh - 76px - 190px); display: flex; flex-direction: column; justify-content: center; padding: 40px 0 56px; }
-.landing .intro { text-align: center; margin-bottom: 40px; }
-.landing .intro img.logo { width: min(340px, 70%); margin-bottom: 20px; }
-.landing .intro h1 { font-size: clamp(1.25rem, 3vw, 1.7rem); color: var(--navy); margin-bottom: 8px; }
-.landing .intro p { color: var(--body); font-size: .95rem; }
-.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 880px; margin: 0 auto; width: 100%; }
-.product { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 34px 30px; background: #fff; transition: box-shadow .15s, transform .15s, border-color .15s; }
-.product:hover { text-decoration: none; box-shadow: 0 10px 28px rgba(22,50,79,.10); transform: translateY(-2px); border-color: var(--green); }
-.product .p-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 10px; }
-.product h2 { font-size: 1.35rem; margin-bottom: 10px; }
-.product p.desc { color: var(--body); font-size: .93rem; margin-bottom: 18px; }
-.product .go { font-weight: 700; font-size: .9rem; }
-.product.de .p-eyebrow, .product.de .go { color: var(--green); }
-.product.de h2 { color: var(--navy); }
-.product.kc .p-eyebrow, .product.kc .go { color: #B7791F; }
-.product.kc h2 { color: #4a3308; }
-.product.kc:hover { border-color: #B7791F; box-shadow: 0 10px 28px rgba(120,80,10,.10); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="description" content="드래곤아이즈 주식회사 — AI Agent 기반 온라인 유해컨텐츠 모니터링(DragonEyes)과 농식품 공급망 AI(K-Chain). 취약계층 재택 AI 일자리와 아동·청소년 온라인 안전을 한 사업으로.">
+    <title>DragonEyes | Enterprise AI Agents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Noto+Sans+KR:wght@300;400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0f;
+            --neon-cyan: #0ff;
+            --neon-blue: #1c3553;
+            --neon-green: #2e8555;
+            --neon-orange: #ff5500;
+            --neon-red: #ff003c;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #fff;
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .cyber-font { font-family: 'Share Tech Mono', monospace; }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+
+        #matrix-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 모바일 호환을 위해 clip-path 크기 조정 */
+        .software-card {
+            position: relative;
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(10px);
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            text-decoration: none;
+            color: white;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .software-card {
+                clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px);
+            }
+        }
+
+        .software-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 20%, rgba(255,255,255,0.05) 50%, transparent 80%);
+            z-index: -1;
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+
+        .software-card:hover {
+            transform: scale(1.02) translateY(-5px);
+            z-index: 20;
+        }
+        .software-card:hover::before { opacity: 1; }
+
+        .theme-dragon {
+            border-top: 2px solid var(--neon-cyan);
+            border-left: 2px solid var(--neon-cyan);
+            box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.05), 0 5px 20px rgba(0, 255, 255, 0.05);
+        }
+        .theme-dragon:hover {
+            box-shadow: inset 0 0 50px rgba(0, 255, 255, 0.15), 0 20px 60px rgba(0, 255, 255, 0.3);
+            border-color: #fff;
+        }
+
+        .theme-kchain {
+            border-bottom: 2px solid var(--neon-orange);
+            border-right: 2px solid var(--neon-orange);
+            box-shadow: inset 0 0 30px rgba(255, 85, 0, 0.05), 0 5px 20px rgba(255, 85, 0, 0.05);
+        }
+        .theme-kchain:hover {
+            box-shadow: inset 0 0 50px rgba(255, 85, 0, 0.15), 0 20px 60px rgba(255, 85, 0, 0.3);
+            border-color: #fff;
+        }
+
+        .text-glow-cyan { text-shadow: 0 0 10px var(--neon-cyan); }
+        .text-glow-orange { text-shadow: 0 0 10px var(--neon-orange); color: var(--neon-orange); }
+
+        .cyber-badge {
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            text-transform: uppercase;
+        }
+
+        .lang-btn {
+            background: rgba(0,255,255,0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .logo-d { position: relative; }
+        .logo-eye {
+            position: absolute;
+            top: 50%; left: 45%;
+            transform: translate(-50%, -50%);
+            background-color: var(--neon-green);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-pupil {
+            background-color: #050a10;
+            border-radius: 50%;
+        }
+        
+        .image-placeholder {
+            position: relative;
+            background-color: rgba(20, 20, 25, 0.8);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 모바일 터치 디바이스를 위한 호버 보정 */
+        @media (hover: none) {
+            .software-card::before { opacity: 0.5; }
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased min-h-screen flex flex-col">
 
-<nav class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo.png" alt="DragonEyes"></a>
-    <ul>
-      <li><a href="about.html">회사소개</a></li>
-      <li><a href="#products">제품소개</a></li>
-      <li><span class="soon" title="파트너 계약 진행 후 공개 예정">파트너보기 <em>준비 중</em></span></li>
-      <li><a href="https://portal.dragoneyes.co.kr" title="직원·파트너 전용">로그인</a></li>
-    </ul>
-  </div>
-</nav>
+    <canvas id="matrix-canvas"></canvas>
+    <div class="bg-grid"></div>
 
-<main class="landing wrap" id="products">
-  <div class="intro">
-    <img class="logo" src="assets/logo.png" alt="DragonEyes 로고">
-    <h1>사람을 지키는 AI Agent를 만듭니다</h1>
-    <p>드래곤아이즈 주식회사의 AI Agent 제품군</p>
-  </div>
+    <header class="fixed top-0 w-full z-50 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-gray-800">
+        <!-- 반응형 패딩 적용 px-4 md:px-6 py-2 md:py-3 -->
+        <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-2 md:py-3 flex items-center justify-between">
+            
+            <div class="flex flex-col select-none cursor-pointer">
+                <div class="flex items-baseline leading-none">
+                    <!-- 로고 폰트 반응형 적용 (text-3xl -> text-5xl) -->
+                    <div class="logo-d text-3xl md:text-5xl font-black text-[#1c3553] tracking-tighter orbitron">
+                        D
+                        <div class="logo-eye w-[8px] h-[14px] md:w-[14px] md:h-[22px]"><div class="logo-pupil w-[2px] h-[6px] md:w-[4px] md:h-[12px]"></div></div>
+                    </div>
+                    <span class="text-xl md:text-[32px] font-black text-[#1c3553] tracking-tight ml-[-1px] md:ml-[-2px] orbitron">ragon</span>
+                    <span class="text-xl md:text-[32px] font-black text-[#2e8555] tracking-tight orbitron">Eyes</span>
+                </div>
+                <span class="text-[#8c9296] text-[7px] md:text-[9px] tracking-[0.1em] md:tracking-[0.15em] font-bold mt-1 ml-1 cyber-font">AI AGENT ONLINE SAFETY</span>
+            </div>
 
-  <div class="products">
-    <a class="product de" href="dragoneyes.html">
-      <div class="p-eyebrow">Online Child Safety</div>
-      <h2>AI Agent DragonEyes</h2>
-      <p class="desc">온라인 유해 컨텐츠를 탐지·분석·신고하는 AI 모니터링 플랫폼.
-      학사모 캠페인·가족안심 알림으로 아동·청소년과 가족의 안전을 지킵니다.</p>
-      <span class="go">자세히 보기 →</span>
-    </a>
-    <a class="product kc" href="kchain.html">
-      <div class="p-eyebrow">Agri-Food Supply Chain</div>
-      <h2>Smart AI Agent K-Chain</h2>
-      <p class="desc">생산자에서 소비자까지, 농수산 유통구조 혁신 AI 플랫폼.
-      전자전표 표준화와 거래 투명화로 공정한 유통 생태계를 만듭니다.</p>
-      <span class="go">자세히 보기 →</span>
-    </a>
-  </div>
-</main>
+            <div class="flex items-center gap-2 md:gap-4">
+                <button id="langToggleBtn" class="lang-btn px-2 md:px-4 py-1 md:py-1.5 cyber-font text-xs md:text-sm font-bold flex items-center gap-1 md:gap-2">
+                    <span id="currentLangLabel">KR</span>
+                    <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                    <span id="targetLangLabel" class="opacity-50">EN</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="about.html">회사소개</a>
-      <a href="terms.html">이용약관</a>
-      <a href="privacy.html">개인정보처리방침</a>
-      <a href="refund.html">결제·환불정책</a>
-    </div>
-    <p>드래곤아이즈 주식회사 | 대표이사 정미옥 | 사업자등록번호 238-86-03926</p>
-    <p>서울특별시 동작구 시흥대로 606, 오피스동 411호 (신대방동, 동작 협성휴포레 시그니처) | 070-5100-0994 | support@dragoneyes.co.kr</p>
-    <p>© 2026 DragonEyes Inc. All rights reserved.</p>
-  </div>
-</footer>
+    <!-- 여백 반응형 적용 (pt-24 -> pt-32, px-4 -> px-6) -->
+    <main class="flex-grow pt-24 md:pt-32 pb-16 md:pb-20 px-4 md:px-6 flex flex-col justify-center max-w-screen-2xl mx-auto w-full">
+        
+        <div class="text-center mb-10 md:mb-16 relative z-10 mt-6 md:mt-0">
+            <!-- 폰트 크기 반응형 세분화 -->
+            <h1 class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black mb-3 md:mb-4 orbitron tracking-wide text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                <span class="lang-text" data-ko="AI Agent와 함께하는 세상" data-en="A World with AI Agents">AI Agent와 함께하는 세상</span> 
+                <br class="hidden sm:block"/>
+                <span class="text-glow-cyan lang-text block sm:inline mt-1 sm:mt-0" data-ko="드래곤아이즈가 만들어 갑니다" data-en="Created by DragonEyes">드래곤아이즈가 만들어 갑니다</span>
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto mt-4 md:mt-6 text-xs sm:text-sm md:text-base cyber-font lang-text leading-relaxed" 
+               data-ko="완벽한 생태계 제어를 위해 설계된 개발 소프트웨어 솔루션입니다. 상세 정보를 보려면 모듈을 선택하십시오."
+               data-en="Development software solutions engineered for total ecosystem control. Select a module to initialize details.">
+                완벽한 생태계 제어를 위해 설계된 개발 소프트웨어 솔루션입니다. 상세 정보를 보려면 모듈을 선택하십시오.
+            </p>
+        </div>
 
+        <!-- 갭 축소 gap-8 -> gap-16 -->
+        <div class="flex flex-col gap-8 md:gap-16 w-full perspective-1000">
+            
+            <!-- PRODUCT 1: DragonEyes -->
+            <a href="/products/dragoneyes/" class="software-card theme-dragon flex-col md:flex-row group min-h-[300px] md:min-h-[400px]">
+                
+                <div class="w-full md:w-1/2 min-h-[200px] md:min-h-[250px] image-placeholder border-b md:border-b-0 md:border-r border-[#0ff]/30">
+                    <!-- 모바일에서는 투명도를 높게(opacity-80) 설정하여 잘 보이도록 수정 -->
+                    <img src="/assets/img/dragoneyes_card.webp" alt="DragonEyes Dashboard" class="absolute w-full h-full object-cover opacity-80 md:opacity-60 group-hover:opacity-100 transition-opacity duration-500">
+                    <span class="text-[#0ff]/30 cyber-font text-xs md:text-sm z-10">[ IMAGE_MODULE_LEFT ]</span>
+                </div>
+
+                <!-- 내부 패딩 반응형 p-6 -> p-12 -->
+                <div class="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-between relative z-10">
+                    <div class="absolute top-4 left-4 w-6 h-6 md:w-10 md:h-10 border-t-2 border-l-2 border-[#0ff] opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-4 right-4 w-6 h-6 md:w-10 md:h-10 border-b-2 border-r-2 border-[#0ff] opacity-50 group-hover:opacity-100 transition-opacity"></div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 md:mb-6">
+                            <div class="cyber-badge bg-[#0ff]/10 border border-[#0ff]/50 text-[#0ff] px-3 md:px-4 py-1 text-[10px] md:text-xs cyber-font font-bold">
+                                <span class="lang-text" data-ko="개발 소프트웨어" data-en="DEVELOPMENT SOFTWARE">개발 소프트웨어</span>
+                            </div>
+                            <div class="w-2 h-2 md:w-3 md:h-3 bg-[#0ff] shadow-[0_0_10px_#0ff] animate-pulse"></div>
+                        </div>
+                        
+                        <h2 class="text-3xl md:text-5xl font-black orbitron mb-2 text-white">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0ff] to-[#0088ff] text-glow-cyan text-2xl md:text-4xl block md:inline">AI Agent</span>
+                            <span class="md:hidden"> </span><br class="hidden md:block"/> DragonEyes
+                        </h2>
+                        
+                        <h3 class="text-[#0ff] text-sm md:text-lg cyber-font mb-4 md:mb-6 lang-text" 
+                            data-ko="온라인 안전 및 위협 무력화 플랫폼"
+                            data-en="Online Safety & Threat Neutralization">
+                            온라인 안전 및 위협 무력화 플랫폼
+                        </h3>
+                        
+                        <p class="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-md lang-text"
+                           data-ko="상업용 등급의 콘텐츠 모니터링 시스템. 미성년자를 표적으로 하는 유해 멀티미디어 콘텐츠를 자동으로 감지, 필터링 및 보고하여 디지털 환경을 보호합니다."
+                           data-en="Commercial grade content monitoring system. Protects digital environments by automatically detecting, filtering, and reporting harmful multimedia content targeting minors.">
+                            상업용 등급의 콘텐츠 모니터링 시스템. 미성년자를 표적으로 하는 유해 멀티미디어 콘텐츠를 자동으로 감지, 필터링 및 보고하여 디지털 환경을 보호합니다.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 md:mt-8 relative z-10 flex items-center justify-between border-t border-[#0ff]/20 pt-4 md:pt-6">
+                        <div class="flex gap-2 md:gap-3">
+                            <span class="text-[10px] md:text-xs text-[#0ff] cyber-font border border-[#0ff]/30 bg-[#0ff]/5 px-2 py-1">v.3.2.0</span>
+                            <span class="text-[10px] md:text-xs text-[#0ff] cyber-font border border-[#0ff]/30 bg-[#0ff]/5 px-2 py-1">DEV_READY</span>
+                        </div>
+                        <span class="text-[#0ff] text-sm md:text-base cyber-font font-bold flex items-center gap-2 md:group-hover:translate-x-2 transition-transform">
+                            <span class="lang-text" data-ko="상세 정보" data-en="DETAILS">상세 정보</span> &rarr;
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- PRODUCT 2: K-Chain -->
+            <a href="/products/kchain/" class="software-card theme-kchain flex-col md:flex-row-reverse group min-h-[300px] md:min-h-[400px]">
+                
+                <div class="w-full md:w-1/2 min-h-[200px] md:min-h-[250px] image-placeholder border-b md:border-b-0 md:border-l border-[#ff5500]/30">
+                    <img src="/assets/img/kchain_card.webp" alt="K-Chain Architecture" class="absolute w-full h-full object-cover opacity-80 md:opacity-60 group-hover:opacity-100 transition-opacity duration-500">
+                    <span class="text-[#ff5500]/30 cyber-font text-xs md:text-sm z-10">[ IMAGE_MODULE_RIGHT ]</span>
+                </div>
+
+                <div class="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-between relative z-10">
+                    <div class="absolute top-4 right-4 w-6 h-6 md:w-10 md:h-10 border-t-2 border-r-2 border-[#ff5500] opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4 w-6 h-6 md:w-10 md:h-10 border-b-2 border-l-2 border-[#ff5500] opacity-50 group-hover:opacity-100 transition-opacity"></div>
+
+                    <div>
+                        <!-- 모바일에서는 왼쪽 정렬, PC에서는 오른쪽 정렬을 유지하기 위해 반응형 flex-row 조정 -->
+                        <div class="flex items-center justify-between md:flex-row-reverse mb-4 md:mb-6">
+                            <div class="cyber-badge bg-[#ff5500]/10 border border-[#ff5500]/50 text-[#ff5500] px-3 md:px-4 py-1 text-[10px] md:text-xs cyber-font font-bold">
+                                <span class="lang-text" data-ko="개발 소프트웨어" data-en="DEVELOPMENT SOFTWARE">개발 소프트웨어</span>
+                            </div>
+                            <div class="w-2 h-2 md:w-3 md:h-3 bg-[#ff5500] shadow-[0_0_10px_#ff5500] animate-pulse"></div>
+                        </div>
+                        
+                        <h2 class="text-3xl md:text-5xl font-black orbitron mb-2 text-white md:text-right">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-l from-[#ff5500] to-[#ff003c] text-glow-orange text-2xl md:text-4xl block md:inline">Smart AI Agent</span>
+                            <span class="md:hidden"> </span><br class="hidden md:block"/> K-Chain
+                        </h2>
+                        
+                        <h3 class="text-[#ff5500] text-sm md:text-lg cyber-font mb-4 md:mb-6 md:text-right lang-text"
+                            data-ko="농식품 공급망 아키텍처"
+                            data-en="Agri-Food Supply Chain Architecture">
+                            농식품 공급망 아키텍처
+                        </h3>
+                        
+                        <p class="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-md md:ml-auto md:text-right lang-text"
+                           data-ko="물류 및 유통을 위한 첨단 물류 엔진. 원장 기술과 예측 AI를 사용하여 데이터 무결성을 보장하고, 출처를 추적하며, 공급 경로를 최적화합니다."
+                           data-en="Advanced logistics engine for distribution. Ensures data integrity, tracks provenance, and optimizes supply routes using ledger technology and predictive AI.">
+                            물류 및 유통을 위한 첨단 물류 엔진. 원장 기술과 예측 AI를 사용하여 데이터 무결성을 보장하고, 출처를 추적하며, 공급 경로를 최적화합니다.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 md:mt-8 relative z-10 flex items-center justify-between border-t border-[#ff5500]/20 pt-4 md:pt-6 flex-row-reverse md:flex-row">
+                        <span class="text-[#ff5500] text-sm md:text-base cyber-font font-bold flex items-center gap-2 md:group-hover:-translate-x-2 transition-transform hidden md:flex">
+                            &larr; <span class="lang-text" data-ko="상세 정보" data-en="DETAILS">상세 정보</span>
+                        </span>
+                        
+                        <span class="text-[#ff5500] text-sm md:text-base cyber-font font-bold flex items-center gap-2 md:group-hover:translate-x-2 transition-transform md:hidden">
+                            <span class="lang-text" data-ko="상세 정보" data-en="DETAILS">상세 정보</span> &rarr;
+                        </span>
+
+                        <div class="flex gap-2 md:gap-3">
+                            <span class="text-[10px] md:text-xs text-[#ff5500] cyber-font border border-[#ff5500]/30 bg-[#ff5500]/5 px-2 py-1">v.2.1.5</span>
+                            <span class="text-[10px] md:text-xs text-[#ff5500] cyber-font border border-[#ff5500]/30 bg-[#ff5500]/5 px-2 py-1">DEV_READY</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-[#1c3553] bg-[#0a0a0f]/80 backdrop-blur-md mt-auto">
+        <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-6 md:py-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[10px] sm:text-xs md:text-sm text-gray-400 cyber-font">
+                <div class="flex flex-col gap-1 md:gap-2">
+                    <p class="text-gray-300 font-bold mb-1">드래곤아이즈 주식회사 <span class="text-[#2e8555]">DragonEyes Inc.</span></p>
+                    <p>대표이사: 정미옥 | 사업자등록번호: 238-86-03926</p>
+                    <p class="mt-3 space-x-3 text-xs"><a href="/about.html" class="hover:text-white">회사소개</a><span>|</span><a href="/partners.html" class="hover:text-white">파트너보기</a><span>|</span><a href="/terms.html" class="hover:text-white">이용약관</a><span>|</span><a href="/privacy.html" class="hover:text-white">개인정보처리방침</a><span>|</span><a href="/refund.html" class="hover:text-white">결제·환불정책</a><span>|</span><a href="https://portal.dragoneyes.co.kr" class="hover:text-white">직원·파트너 로그인</a></p>
+                    <p>서울특별시 동작구 시흥대로 606, 오피스동 411호 (신대방동, 동작 협성휴포레 시그니처)</p>
+                    <p class="text-[#0ff] mt-1 md:mt-2">TEL: 070-5100-0994 | EMAIL: support@dragoneyes.co.kr</p>
+                </div>
+                <div class="text-left md:text-right mt-2 md:mt-0">
+                    <p class="text-gray-500">&copy; 2026 DragonEyes Inc. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Translation Toggle Logic ---
+        let currentLang = 'ko';
+        const toggleBtn = document.getElementById('langToggleBtn');
+        const currentLangLabel = document.getElementById('currentLangLabel');
+        const targetLangLabel = document.getElementById('targetLangLabel');
+
+        toggleBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ko' : 'en';
+            
+            currentLangLabel.innerText = currentLang === 'ko' ? 'KR' : 'EN';
+            targetLangLabel.innerText = currentLang === 'ko' ? 'EN' : 'KR';
+            
+            const textElements = document.querySelectorAll('.lang-text');
+            textElements.forEach(el => {
+                el.style.opacity = 0;
+                setTimeout(() => {
+                    el.innerHTML = el.getAttribute(`data-${currentLang}`);
+                    el.style.opacity = 1;
+                }, 200);
+            });
+        });
+
+        document.head.insertAdjacentHTML('beforeend', '<style>.lang-text { transition: opacity 0.2s ease-in-out; }</style>');
+
+        // --- Matrix Digital Rain Effect ---
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+        // 모바일 기기 성능 최적화를 위한 폰트 사이즈 가변 적용
+        const fontSize = window.innerWidth < 768 ? 20 : 14; 
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for(let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = fontSize + 'px "Share Tech Mono"';
+
+            for(let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                
+                if(i < columns / 2) {
+                    ctx.fillStyle = Math.random() > 0.95 ? '#fff' : '#0ff';
+                } else {
+                    ctx.fillStyle = Math.random() > 0.95 ? '#fff' : '#ff5500';
+                }
+
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        // 모바일 배터리 절약을 위해 프레임 레이트 소폭 조정 (50ms -> 60ms)
+        setInterval(drawMatrix, 60);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                console.log('Navigating to:', this.getAttribute('href'));
+            });
+        });
+    </script>
 </body>
 </html>
