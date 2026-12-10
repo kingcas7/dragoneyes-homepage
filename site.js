@@ -6,13 +6,54 @@
   // 단추 연결: 주소를 여기 한 곳에만 적습니다. data-go="inquiry" / "apply" / "esg" 단추가 이 주소로 갑니다.
   // 비어 있으면 대표 이메일로 연결됩니다.
   var LINKS = {
-    inquiry: '',   // 도입 문의 신청 (이메일 도입 문의와 연결할 자리)
+    inquiry: '/inquiry.html#ask',   // 도입 문의 신청: 도입 문의 쪽의 안내 메일 신청 칸
     apply: '',     // 모니터링 일자리 지원서 작성 (앱의 지원 화면과 연결할 자리)
     esg: ''        // ESG 컨설팅 문의 (ESG 문의 양식과 연결할 자리)
   };
   [].forEach.call(document.querySelectorAll('[data-go]'), function (a) {
     a.href = LINKS[a.getAttribute('data-go')] || 'mailto:support@dragoneyes.co.kr';
   });
+  // 도입 문의 신청 칸: 안내 종류를 고르고 이메일을 넣으면 앱이 그 안내 메일을 보내고 이 쪽으로 되돌려 보냅니다(주소의 sent 값이 결과).
+  (function () {
+    var form = document.getElementById('ask-form');
+    if (!form) return;
+    var box = document.getElementById('ask-sent'), staff = document.getElementById('ask-staff');
+    var NAME = { monitoring: '장애인고용 일자리 문의', senior: '시니어 일자리 제안', gov: '지자체 복지 일자리 제안' };
+    var MSG = {
+      ok: ['ok', '안내 메일을 보냈습니다.', '메일의 신청 버튼에서 기본 정보를 남겨 주세요. 메일이 보이지 않으면 스팸함을 확인해 주세요.'],
+      again: ['ok', '오늘 같은 주소로 이미 보내 드렸습니다.', '메일함과 스팸함을 확인해 주세요. 메일이 보이지 않으면 전화나 이메일로 알려 주세요.'],
+      email: ['no', '이메일 주소를 다시 확인해 주세요.', ''],
+      limit: ['no', '지금은 안내 메일을 보내지 못했습니다.', '요청이 많습니다. 전화나 이메일로 문의해 주세요.'],
+      fail: ['no', '안내 메일을 보내지 못했습니다.', '잠시 뒤 다시 시도하시거나 전화, 이메일로 문의해 주세요.']
+    };
+    var base = staff ? staff.getAttribute('href') : '';
+    function pick(k) {
+      [].forEach.call(document.querySelectorAll('.ad-need [data-only]'), function (li) { li.hidden = li.getAttribute('data-only') !== k; });
+      if (staff) staff.href = base + (k === 'monitoring' ? '' : '?kind=' + k);
+    }
+    [].forEach.call(form.elements.kind, function (r) { r.addEventListener('change', function () { pick(r.value); }); });
+    var q = new URLSearchParams(location.search), k = q.get('k'), m = MSG[q.get('sent')];
+    if (NAME[k]) { form.elements.kind.value = k; }
+    pick(form.elements.kind.value);
+    if (m && box) {
+      box.className = 'ad-sent ' + m[0];
+      box.textContent = '';
+      var b = document.createElement('b'); b.textContent = (q.get('sent') === 'ok' && NAME[k] ? NAME[k] + ' ' : '') + m[1];
+      box.appendChild(b);
+      if (m[2]) box.appendChild(document.createTextNode(m[2]));
+      box.hidden = false;
+      history.replaceState(null, '', location.pathname + '#ask');   // 새로 고쳐도 같은 안내가 다시 뜨지 않게
+      setTimeout(function () { box.focus({ preventScroll: true }); }, 50);
+    }
+    form.addEventListener('submit', function () {
+      var btn = form.querySelector('button[type=submit]');
+      setTimeout(function () { btn.disabled = true; btn.textContent = '보내는 중'; }, 0);
+    });
+    window.addEventListener('pageshow', function (e) {   // 뒤로 가기로 돌아왔을 때 버튼을 되살립니다
+      if (!e.persisted) return;
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = false; btn.textContent = '안내 메일 받기';
+    });
+  })();
   // 모바일 메뉴: ☰ 단추로 열고, 메뉴를 고르거나 Esc 를 누르면 닫힙니다.
   var top = document.querySelector('.top'), mb = document.querySelector('.menu');
   function menu(open) {
