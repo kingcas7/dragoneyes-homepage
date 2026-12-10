@@ -454,6 +454,13 @@ section.act{padding:84px 0 80px}
 .two.eg-two h3+p{min-height:0;margin-bottom:0}
 .two.eg-two .pts{margin-bottom:0}.two.eg-two .pts div:last-child{border-bottom:0}
 .two.eg-two .pts div{grid-template-columns:172px 1fr}
+.eg-mv{margin-top:36px;border-top:1px solid var(--ink)}
+.eg-mv>div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:26px 4px;border-bottom:1px solid #D5DCDA}
+.eg-mv dt{font-size:17px;font-weight:650;color:var(--green);padding-top:5px}
+.eg-mv dt small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;color:var(--mute)}
+.eg-mv dd b{display:block;font-size:25px;line-height:1.42;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.eg-mv dd p{margin-top:8px;font-size:16.5px;line-height:1.7;color:#4B5C70;max-width:780px}
+#mission{scroll-margin-top:76px}
 .eg-std,.eg-exp{margin-top:40px;border-top:1px solid var(--ink);padding-top:30px}
 .eg-exp{margin-top:60px}
 .eg-std h3,.eg-exp h3{font-size:27px;letter-spacing:-.03em;font-weight:720}
@@ -716,6 +723,7 @@ main section[id]{scroll-margin-top:76px}
   .sv-vis{aspect-ratio:16/11}
   .say.ab-say{padding-top:8px}.ab-do,.ab-co+.act{padding-top:48px}
   .ab-vm{margin-top:48px;padding:40px 0 36px;border-radius:20px}.ab-vm h2{font-size:27px}
+  .eg-mv{margin-top:22px}.eg-mv>div{grid-template-columns:1fr;gap:6px;padding:18px 2px}.eg-mv dt{font-size:14.5px;padding-top:0}.eg-mv dt small{display:inline;margin:0 0 0 7px;font-size:13px}.eg-mv dd b{font-size:20px}.eg-mv dd p{font-size:15.5px}
   .ab-vmd{margin-top:24px}.ab-vmd>div{grid-template-columns:1fr;gap:6px;padding:20px 2px}.ab-vmd dt{font-size:14.5px;padding-top:0}.ab-vmd dt small{display:inline;margin:0 0 0 7px;font-size:13px}.ab-vmd dd b{font-size:21px}.ab-vmd dd p{font-size:16px}
   .ab-val{margin-top:30px}.ab-val h3{font-size:14.5px;padding-left:2px}.ab-val ol{grid-template-columns:1fr;gap:0;margin-top:12px}
   .ab-val li{display:grid;grid-template-columns:30px 1fr;column-gap:6px;padding:13px 2px}.ab-val i{grid-row:1/3;padding-top:5px}.ab-val b{margin-top:0;font-size:18px}.ab-val p{margin-top:3px;font-size:15.5px}
