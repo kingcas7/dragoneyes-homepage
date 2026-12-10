@@ -20,6 +20,7 @@ BASE = 'https://dragoneyes.co.kr'
 APP = 'https://app.dragoneyes.co.kr'
 LIVE = APP + '/event?c=8c5fee4016'          # 라이브 체험(QR 과 같은 주소)
 ESG_LOGIN = APP + '/esg/login'
+INVITE_API = APP + '/api/apply/inquiry-invite/request'   # 도입 문의 쪽에서 안내 메일을 요청하는 주소(앱이 메일을 보내고 이 사이트로 되돌려 보냅니다)
 CO = '드래곤아이즈 주식회사'
 # 개인정보처리방침: 위탁 업체 표기를 고쳤으므로 새 버전(v1.1)입니다.
 # 시행일 = 공지일(새 방침을 처음 공개하는 날) + 7일 (2026-12-10 결정, 방침 8항 '시행 7일 전부터 공지').
@@ -188,8 +189,11 @@ def shell(p, body, v):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=str(ROOT / '_site'))
-    out = pathlib.Path(ap.parse_args().out).resolve()
+    ap.add_argument('--api', default=INVITE_API, help='안내 메일 요청 주소. 미리보기에서 시험용 서버로 바꿀 때만 씁니다.')
+    args = ap.parse_args()
+    out = pathlib.Path(args.out).resolve()
     publish = out == ROOT
+    assert not publish or args.api == INVITE_API, '공개 파일에는 시험용 주소를 넣지 않습니다.'
     pmeta, pnote = privacy_dates(publish)
     kmap = (SRC / 'pages' / '_kmap.html').read_text(encoding='utf-8').strip()   # 우리나라 시·도 지도 — tools/make_kmap.py 로 만듭니다
     out.mkdir(parents=True, exist_ok=True)
@@ -210,7 +214,7 @@ def main():
     js, dropped = public_activities((st / 'data' / 'activities.js').read_text(encoding='utf-8'))
     (out / 'data' / 'activities.js').write_text(js, encoding='utf-8')
     for p in PAGES:
-        body = (SRC / 'pages' / p['src']).read_text(encoding='utf-8').replace('{LIVE}', LIVE).replace('{ESG_LOGIN}', ESG_LOGIN).replace('{APP}', APP).replace('{PRIVACY_META}', pmeta).replace('{PRIVACY_NOTE}', pnote).replace('{PRIVACY_PREV}', PRIVACY_PREV).replace('{KMAP}', kmap)
+        body = (SRC / 'pages' / p['src']).read_text(encoding='utf-8').replace('{LIVE}', LIVE).replace('{ESG_LOGIN}', ESG_LOGIN).replace('{INVITE_API}', args.api).replace('{APP}', APP).replace('{PRIVACY_META}', pmeta).replace('{PRIVACY_NOTE}', pnote).replace('{PRIVACY_PREV}', PRIVACY_PREV).replace('{KMAP}', kmap)
         d = out / (p['path'].lstrip('/') + 'index.html' if p['path'].endswith('/') else p['path'].lstrip('/'))
         d.parent.mkdir(parents=True, exist_ok=True)
         d.write_text(shell(p, clean(body), v), encoding='utf-8')
