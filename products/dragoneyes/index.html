@@ -1,599 +1,145 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="/assets/favicon.png">
-    <title>AI Agent DragonEyes — 포용적 디지털 안전망</title>
-    <meta name="description" content="드래곤아이즈 주식회사는 AI Agent 기반으로 온라인 유해 컨텐츠를 모니터링하고, 취약계층의 일자리를 창출합니다.">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@700;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <style>
-        :root {
-            --bg-color: #F7F4EE;
-            --text-main: #5A5045;
-            --text-heading: #4A4036;
-            
-            --clay-base: #F7F4EE;
-            --clay-blue: #C7CEEA;
-            --clay-pink: #FFB7B2;
-            --clay-green: #B5EAD7;
-            --clay-orange: #FFDAC1;
-            --clay-dark: #3A3D42;
-            --clay-red: #F29C9F;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Noto Sans KR', sans-serif;
-            overflow-x: hidden;
-        }
-
-        .jua-font { font-family: 'Jua', sans-serif; }
-
-        /* --- Tactile Claymation 3D Styles --- */
-        .clay-surface {
-            background-color: var(--clay-base);
-            border-radius: 28px; /* 모바일을 위해 곡률 약간 완화 */
-            box-shadow: 
-                10px 10px 20px rgba(210, 205, 195, 0.8), 
-                -10px -10px 20px rgba(255, 255, 255, 1),
-                inset 3px 3px 8px rgba(255, 255, 255, 0.9),
-                inset -3px -3px 8px rgba(0, 0, 0, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        
-        @media (min-width: 768px) {
-            .clay-surface {
-                border-radius: 36px;
-                box-shadow: 
-                    14px 14px 28px rgba(210, 205, 195, 0.8), 
-                    -14px -14px 28px rgba(255, 255, 255, 1),
-                    inset 4px 4px 10px rgba(255, 255, 255, 0.9),
-                    inset -4px -4px 10px rgba(0, 0, 0, 0.04);
-            }
-        }
-
-        .clay-surface:hover {
-            transform: translateY(-4px);
-            box-shadow: 
-                18px 18px 36px rgba(210, 205, 195, 0.7), 
-                -18px -18px 36px rgba(255, 255, 255, 1),
-                inset 4px 4px 10px rgba(255, 255, 255, 0.9),
-                inset -4px -4px 10px rgba(0, 0, 0, 0.04);
-        }
-
-        .clay-blue {
-            background-color: var(--clay-blue);
-            box-shadow: 8px 8px 16px rgba(175, 181, 207, 0.7), -8px -8px 16px rgba(223, 231, 255, 0.9), inset 2px 2px 6px rgba(255, 255, 255, 0.7), inset -2px -2px 6px rgba(0, 0, 0, 0.08);
-            color: #2C3552;
-        }
-
-        .clay-pink {
-            background-color: var(--clay-pink);
-            box-shadow: 8px 8px 16px rgba(224, 160, 156, 0.7), -8px -8px 16px rgba(255, 206, 200, 0.9), inset 2px 2px 6px rgba(255, 255, 255, 0.7), inset -2px -2px 6px rgba(0, 0, 0, 0.08);
-            color: #4A2220;
-        }
-
-        .clay-green {
-            background-color: var(--clay-green);
-            box-shadow: 8px 8px 16px rgba(159, 206, 189, 0.7), -8px -8px 16px rgba(203, 255, 241, 0.9), inset 2px 2px 6px rgba(255, 255, 255, 0.7), inset -2px -2px 6px rgba(0, 0, 0, 0.08);
-            color: #244638;
-        }
-
-        .clay-orange {
-            background-color: var(--clay-orange);
-            box-shadow: 8px 8px 16px rgba(224, 191, 169, 0.7), -8px -8px 16px rgba(255, 245, 217, 0.9), inset 2px 2px 6px rgba(255, 255, 255, 0.7), inset -2px -2px 6px rgba(0, 0, 0, 0.08);
-            color: #523722;
-        }
-
-        .clay-dark {
-            background-color: var(--clay-dark);
-            box-shadow: 10px 10px 20px rgba(40, 42, 45, 0.6), -10px -10px 20px rgba(76, 80, 87, 0.8), inset 3px 3px 6px rgba(255, 255, 255, 0.15), inset -3px -3px 6px rgba(0, 0, 0, 0.3);
-            color: #F7F4EE;
-        }
-
-        /* Nav & Buttons */
-        .clay-nav {
-            background-color: rgba(247, 244, 238, 0.85);
-            backdrop-filter: blur(12px);
-            border-radius: 100px;
-            box-shadow: 6px 6px 12px rgba(210, 205, 195, 0.5), -6px -6px 12px rgba(255, 255, 255, 0.8);
-        }
-
-        .clay-btn {
-            border-radius: 100px;
-            padding: 10px 24px;
-            font-family: 'Jua', sans-serif;
-            font-size: 16px;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        
-        @media (min-width: 768px) {
-            .clay-btn {
-                padding: 12px 28px;
-                font-size: 20px;
-            }
-        }
-        
-        .clay-btn:active {
-            transform: scale(0.95);
-            box-shadow: inset 6px 6px 12px rgba(0,0,0,0.1), inset -6px -6px 12px rgba(255,255,255,0.8) !important;
-        }
-
-        /* 3D Icon Pop */
-        .icon-3d {
-            text-shadow: 3px 3px 0px rgba(0,0,0,0.05), 6px 6px 12px rgba(0,0,0,0.15);
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: #D1CBC0; border-radius: 10px; border: 2px solid var(--bg-color); }
-        ::-webkit-scrollbar-thumb:hover { background: #A8A296; }
-        
-        @media (min-width: 768px) {
-            ::-webkit-scrollbar { width: 12px; }
-            ::-webkit-scrollbar-thumb { border: 3px solid var(--bg-color); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>드래곤아이즈 모니터링 | 드래곤아이즈</title>
+<meta name="description" content="AI Agent가 찾고 장애인과 시니어 재택 요원이 판정하는 온라인 모니터링입니다. 온라인 안전 모니터링에 더해 우리회사 키워드 모니터링까지 맡길 수 있습니다.">
+<link rel="canonical" href="https://dragoneyes.co.kr/products/dragoneyes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="드래곤아이즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="드래곤아이즈 모니터링 | 드래곤아이즈">
+<meta property="og:description" content="AI Agent가 찾고 장애인과 시니어 재택 요원이 판정하는 온라인 모니터링입니다. 온라인 안전 모니터링에 더해 우리회사 키워드 모니터링까지 맡길 수 있습니다.">
+<meta property="og:url" content="https://dragoneyes.co.kr/products/dragoneyes/">
+<meta property="og:image" content="https://dragoneyes.co.kr/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="/site.css?v=8db7c3f9">
 </head>
-<body class="antialiased selection:bg-[#B5EAD7] selection:text-[#244638]">
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="w">
+  <a href="/"><img src="/assets/logo_mark.png" alt="드래곤아이즈"></a>
+  <nav id="nav" aria-label="주 메뉴"><a href="/products/dragoneyes/" aria-current="page">모니터링</a><a href="/products/esg/">ESG 컨설팅</a><a href="/products/studio/">스튜디오</a><a href="/products/kchain/">K-Chain</a><a href="/partners.html">파트너십</a><a href="/activities.html">회사 활동</a><a href="/about.html">회사소개</a><a class="nav-login" href="https://app.dragoneyes.co.kr">로그인</a></nav>
+  <div class="r"><a href="https://app.dragoneyes.co.kr">로그인</a><a class="pill nv" href="/inquiry.html">도입 문의</a><button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><i></i><i></i><i></i></button></div>
+</div></header>
+<main id="main">
+<section class="ad-top"><div class="w">
+  <div>
+    <h1>드래곤아이즈 모니터링<span>찾는 일은 AI가, 판단은 사람이 합니다.</span></h1>
+    <p>취약계층에게 AI 기술 기반의 온라인 모니터링 일자리를 제공하는 솔루션입니다. AI Agent가 찾은 온라인 유해컨텐츠를 장애인과 시니어 재택 요원이 판정하고, 결과는 보고서로 정리됩니다.</p>
+    <div class="btns"><a class="pill gr lg" href="/inquiry.html">도입 문의</a><a class="pill wh lg" href="https://app.dragoneyes.co.kr/event?c=8c5fee4016" target="_blank" rel="noopener">라이브 체험하기</a></div>
+  </div>
+  <img src="/img/senior_desk.jpg" alt="집에서 노트북으로 일하는 시니어 모니터링 요원" style="object-position:52% 40%">
+</div></section>
 
-    <!-- Navigation -->
-    <!-- 패딩 조정: 모바일 px-4 py-3, 데스크톱 px-6 py-4 -->
-    <nav class="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl clay-nav z-50 px-4 md:px-6 py-3 md:py-4 flex justify-between items-center border border-white/50">
-        <a href="/" class="flex items-center gap-2 md:gap-3 group">
-            <div class="w-8 h-8 md:w-10 md:h-10 clay-green rounded-full flex items-center justify-center shadow-inner">
-                <i class="fa-solid fa-eye text-white icon-3d text-sm md:text-xl group-hover:scale-110 transition-transform"></i>
-            </div>
-            <!-- 로고 텍스트 스케일링 -->
-            <span class="jua-font text-xl md:text-2xl text-[var(--text-heading)] tracking-wide">DragonEyes</span>
-        </a>
-        
-        <ul class="hidden lg:flex items-center gap-8 font-bold text-[#7A6F64]">
-            <li><a href="/" class="hover:text-[#4A4036] transition-colors">홈</a></li>
-            <li><a href="#problem" class="hover:text-[#4A4036] transition-colors">문제정의</a></li>
-            <li><a href="#solution" class="hover:text-[#4A4036] transition-colors">AI 프로세스</a></li>
-            <li><a href="#heroes" class="hover:text-[#4A4036] transition-colors">포용적 직무</a></li>
-            <li><a href="#b2b" class="hover:text-[#4A4036] transition-colors">서비스 도입</a></li>
-        </ul>
+<section class="ad-sec" id="flow"><div class="w">
+  <h2 class="hd">게시물 한 건은 이렇게 처리됩니다. <span>AI Agent가 찾고, 재택 요원이 판정하고, 보고서로 남습니다.</span></h2>
+  <ol class="kf">
+    <li><b>AI Agent가 찾습니다</b><div class="kf-c"><q>용돈 필요한 학생만 연락 주세요. 하루면 됩니다.</q><small>커뮤니티 게시글</small></div><p>여러 플랫폼을 24시간 살피며 의심스러운 게시물을 골라냅니다.</p></li>
+    <li><b>재택 요원이 판정합니다</b><div class="kf-c"><dl><div><dt>판정</dt><dd>유해</dd></div><div><dt>유형</dt><dd>청소년 유인 의심</dd></div><div><dt>근거</dt><dd>금전을 미끼로 한 연락 요청</dd></div></dl></div><p>사람이 맥락을 읽고 해로운지 아닌지 최종 판정합니다.</p></li>
+    <li><b>보고서로 정리됩니다</b><div class="kf-c"><dl><div><dt>이번 주 판정</dt><dd>126건</dd></div><div><dt>유해</dt><dd>17건</dd></div><div><dt>보류</dt><dd>4건</dd></div></dl></div><p>판정 결과가 주간, 월간 보고서로 자동 정리됩니다.</p></li>
+    <li><b>ESG 지표로 쌓입니다</b><div class="kf-c"><dl><div><dt>영역</dt><dd>사회</dd></div><div><dt>장애인 고용</dt><dd>기록됨</dd></div><div><dt>보호 활동</dt><dd>기록됨</dd></div></dl></div><p>고용과 활동 기록이 ESG 보고서의 근거 자료가 됩니다.</p></li>
+  </ol>
+  <p class="kx-n">글과 수치는 예시입니다.</p>
+</div></section>
 
-        <div class="flex items-center gap-3 md:gap-4">
-            <span class="hidden xl:inline-block text-sm font-bold bg-[#E8E2D5] px-3 py-1 rounded-full text-[#7A6F64]">파트너 준비중</span>
-            <a href="https://app.dragoneyes.co.kr/" class="clay-btn clay-blue text-[#2C3552] text-xs md:text-sm px-4 py-2 md:px-5">로그인</a>
-        </div>
-    </nav>
+<section class="ad-sec" id="scope"><div class="w">
+  <h2 class="hd">무엇을 살핍니까. <span>온라인 안전에서 시작해 우리회사 키워드까지 살핍니다.</span></h2>
+  <div class="ad-rows">
+    <div><b>아이들에게 해로운 게시물</b><span>청소년을 유인하는 글, 불법 도박을 홍보하는 글, 합성이 의심되는 이미지를 공유하는 글을 찾아 판정합니다.</span></div>
+    <div><b>어르신을 노리는 게시물</b><span>사칭이나 사기로 의심되는 글을 찾아 확인합니다.</span></div>
+    <div><b>우리회사 키워드</b><span>회사와 제품, 지역 키워드가 들어간 글의 반응과 경향을 같은 방식으로 살핍니다.</span></div>
+  </div>
+</div></section>
 
-    <!-- Hero Section -->
-    <!-- 여백 조정 pt-40 -> pt-32 md:pt-40 -->
-    <header class="pt-32 pb-16 md:pt-40 md:pb-24 px-4 md:px-6 relative overflow-hidden flex flex-col items-center justify-center min-h-[85vh] text-center">
-        <!-- Floating Clay Background Elements -->
-        <div class="absolute top-20 left-4 md:left-10 w-20 h-20 md:w-32 md:h-32 clay-surface rounded-full opacity-60"></div>
-        <div class="absolute bottom-10 right-4 md:right-10 w-32 h-32 md:w-48 md:h-48 clay-blue rounded-full opacity-40"></div>
-        <div class="absolute top-40 right-10 md:right-32 w-10 h-10 md:w-16 md:h-16 clay-pink rounded-full opacity-70"></div>
+<section class="ad-sec" id="kw"><div class="w">
+  <div class="km km-solo tint-g"><div class="km-tx"><span class="km-pre">온라인 안전 모니터링에 더해</span><h3><em>‘우리회사 키워드 모니터링’</em> 기능으로 회사에 도움이 되는 온라인 모니터링 업무를 시작해 보세요.</h3><p>회사와 제품, 지역 키워드의 온라인 반응과 경향을 같은 방식으로 살핍니다. AI Agent가 찾고, 재택 요원이 확인해 보고서로 정리합니다.</p><a class="pill nv" href="/inquiry.html#kw">처리 과정과 예시 보기</a></div>
+      <div class="ui km-ui" aria-label="우리회사 키워드 모니터링 화면 예시"><div class="h">우리회사 키워드<em>화면 예시</em></div>
+        <div class="km-top"><div class="kw"><span>회사 이름</span><span>대표 제품</span><span>매장 후기</span></div><div class="bars" aria-hidden="true"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i class="on" style="height:92%"></i><i style="height:74%"></i></div></div>
+        <div class="row"><span class="chip g">대표 제품</span>새 사용 후기 글<s>확인 완료</s></div>
+        <div class="row"><span class="chip y">매장 후기</span>커뮤니티 방문 후기<s>확인 중</s></div>
+        <div class="row"><span class="chip n">회사 이름</span>이번 주 언급 경향<s>주간 보고서</s></div></div></div>
+  <div class="kx kx-3">
+    <div class="kx-h"><span>이런 곳이라면</span><span>이런 키워드를 등록하고</span><span>이런 내용을 받아 봅니다</span></div>
+    <div class="kx-r"><b>식품, 생활용품 제조사</b><div class="kw"><span>제품 이름</span><span>경쟁 제품</span><span>사용 후기</span></div><p>신제품 후기의 만족과 불만 경향, 경쟁 제품과 비교한 글</p></div>
+    <div class="kx-r"><b>금융, 플랫폼</b><div class="kw"><span>회사 이름 사칭</span><span>가짜 이벤트</span><span>불법 광고</span></div><p>회사 이름을 사칭한 글과 가짜 광고로 의심되는 글</p></div>
+    <div class="kx-r"><b>지자체, 공공기관</b><div class="kw"><span>지역 축제</span><span>명소</span><span>민원</span></div><p>축제와 명소에 대한 반응, 허위정보로 의심되는 글</p></div>
+  </div>
+  <p class="kx-n">글과 수치는 예시입니다. 등록한 키워드와 통계는 다른 고객사에 공유하지 않습니다.</p>
+</div></section>
 
-        <div class="relative z-10 max-w-5xl mx-auto w-full">
-            <div class="inline-block clay-green rounded-full px-4 md:px-6 py-1.5 md:py-2 mb-6 md:mb-8 font-bold text-xs md:text-sm tracking-widest uppercase">
-                Barrier-Free AI Agent
-            </div>
-            <!-- 모바일 최적화 폰트 크기 세분화 -->
-            <h1 class="jua-font text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[var(--text-heading)] leading-[1.3] mb-6 md:mb-8">
-                AI가 일자리를 빼앗는 시대에서,<br>
-                <span class="text-[#244638] relative inline-block mt-2 md:mt-0">
-                    일자리를 만드는 AI 시대로.
-                    <svg class="absolute w-full h-3 md:h-4 -bottom-1 left-0 text-[#B5EAD7] -z-10" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none"></path></svg>
-                </span>
-            </h1>
-            <p class="text-base sm:text-lg md:text-2xl font-bold text-[#7A6F64] mb-10 md:mb-12 max-w-3xl mx-auto leading-relaxed px-2">
-                가장 취약한 계층이 지켜내는 우리 아이들의 안전한 미래.<br class="hidden md:block">
-                탐지에서 교육, 그리고 가정의 안심까지 온라인 안전의 전 과정을 만듭니다.
-            </p>
-            <!-- 버튼 플렉스 랩 적용 -->
-            <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6 px-4">
-                <a href="#b2b" class="clay-btn clay-surface text-[var(--text-heading)] w-full sm:w-auto">도입 및 제휴 문의</a>
-                <a href="#solution" class="clay-btn clay-orange text-[#523722] w-full sm:w-auto">기술 파이프라인 보기 <i class="fa-solid fa-arrow-down ml-2"></i></a>
-            </div>
-        </div>
+<section class="ad-sec" id="job"><div class="w">
+  <div class="ad-cols mn-job">
+    <div>
+      <h2 class="hd">일은 집에서 합니다. <span>출퇴근이 어려운 분들의 일자리가 됩니다.</span></h2>
+      <div class="pts">
+        <div><b>재택 근무</b><span>출퇴근이 어려운 중증장애인과 시니어가 집에서 일합니다.</span></div>
+        <div><b>쉬운 화면</b><span>큰 글씨와 단순한 화면으로 만들었고, 필요한 분은 음성 기능을 켜서 쓸 수 있습니다.</span></div>
+        <div><b>직무 교육</b><span>요원은 직무 교육을 받은 뒤 일을 시작합니다.</span></div>
+        <div><b>요원 보호</b><span>해로운 게시물을 다루는 일인 만큼, 요원의 부담을 줄이도록 운영합니다.</span></div>
+        <div><b>직접 고용</b><span>고용은 도입 기업/기관이 직접 합니다. 지원자는 드래곤아이즈가 추천합니다.</span></div>
+      </div>
+      <a class="txl" href="/apply.html">모니터링 일자리 지원 안내 보기</a>
+    </div>
+    <img src="/img/wheelchair_desk.jpg" alt="집에서 일하는 휠체어 이용 요원">
+  </div>
+</div></section>
 
-        <!-- 3D Figurines Placeholder (Icons) -->
-        <!-- 모바일 레이아웃 깨짐 방지: flex-wrap 적용 및 크기/간격 조절 -->
-        <div class="mt-16 md:mt-20 flex flex-wrap items-end justify-center gap-6 sm:gap-10 md:gap-16 relative z-10 w-full px-4">
-            <div class="flex flex-col items-center gap-3 w-[40%] sm:w-auto">
-                <i class="fa-solid fa-robot text-5xl md:text-7xl text-[#A8A296] icon-3d"></i>
-                <span class="font-bold text-xs md:text-sm">드래곤파더 (AI)</span>
-            </div>
-            <div class="flex flex-col items-center gap-3 w-[40%] sm:w-auto">
-                <i class="fa-solid fa-wheelchair text-5xl md:text-7xl text-[#F29C9F] icon-3d"></i>
-                <span class="font-bold text-xs md:text-sm">장애인 요원</span>
-            </div>
-            <div class="flex flex-col items-center gap-3 w-[40%] sm:w-auto">
-                <i class="fa-solid fa-person-cane text-6xl md:text-8xl text-[#8BB3D9] icon-3d"></i>
-                <span class="font-bold text-xs md:text-sm">시니어 요원</span>
-            </div>
-            <div class="flex flex-col items-center gap-3 w-[40%] sm:w-auto">
-                <i class="fa-solid fa-children text-4xl md:text-6xl text-[#A2D9CE] icon-3d"></i>
-                <span class="font-bold text-xs md:text-sm">보호받는 아이들</span>
-            </div>
-        </div>
-    </header>
+<section class="ad-sec" id="save"><div class="w">
+  <div class="ad-save mn-save">
+    <div>
+      <h2><small>드래곤아이즈를 활용해서 중증장애인을 고용할 시</small>장애인고용부담금 <span>최소 30% ~ 최대 66% 절감</span></h2>
+      <p class="ad-ref">관련 규정: 「장애인고용촉진 및 직업재활법」 제28조의3. 중증장애인 1명 고용은 장애인 2명 고용으로 산정합니다(월 소정근로시간 60시간 이상). 절감 폭은 기업/기관의 장애인 고용 현황에 따라 달라집니다.</p>
+    </div>
+    <div class="mn-go"><p>도입 절차와 제공 서비스, 제출 서류는 도입 안내에 정리했습니다.</p><a class="pill nv lg" href="/inquiry.html">도입 안내 보기</a></div>
+  </div>
+</div></section>
 
-    <!-- Problem & Limits Section -->
-    <section id="problem" class="py-16 md:py-24 px-4 md:px-6 max-w-7xl mx-auto">
-        <div class="text-center mb-10 md:mb-16">
-            <h2 class="jua-font text-3xl md:text-4xl lg:text-5xl text-[var(--text-heading)] mb-4">기술의 한계와 인간의 한계가 교차하는 임계점</h2>
-            <p class="text-base md:text-xl font-bold text-[#7A6F64]">문제가 없는 것이 아니라, 찾을 수단이 없는 것입니다.</p>
-        </div>
+<section class="ad-sec" id="role"><div class="w">
+  <h2 class="hd">누가 무엇을 맡습니까. <span>고용은 기업/기관이, 시스템과 운영 지원은 드래곤아이즈가 맡습니다.</span></h2>
+  <div class="two eg-two">
+    <article><h3>도입 기업/기관</h3><p>장애인과 시니어를 재택 직무로 직접 고용합니다.</p>
+      <div class="pts"><div><b>채용과 근로계약</b><span>추천받은 지원자를 면접하고 직접 고용합니다.</span></div><div><b>급여 지급</b><span>근로계약에 따라 급여를 지급합니다.</span></div><div><b>키워드 등록</b><span>우리회사 키워드와 확인할 항목을 정합니다.</span></div><div><b>보고서 확인</b><span>주간, 월간 보고서와 ESG 근거 자료를 받아 봅니다.</span></div></div></article>
+    <article><h3>드래곤아이즈</h3><p>모니터링 시스템과 운영에 필요한 것을 제공합니다.</p>
+      <div class="pts"><div><b>모니터링 시스템</b><span>AI Agent와 판정 화면, 보고서를 제공합니다.</span></div><div><b>추천과 직무 교육</b><span>지원자를 추천하고 직무 교육을 진행합니다.</span></div><div><b>기록과 서류</b><span>근무 기록과 장애인고용공단 제출 서류를 시스템이 정리합니다.</span></div><div><b>운영 지원</b><span>도입 뒤에도 담당자가 운영을 돕습니다.</span></div></div></article>
+  </div>
+</div></section>
 
-        <div class="grid md:grid-cols-2 gap-6 md:gap-10">
-            <!-- Left: Human Limit -->
-            <!-- 내부 패딩 조정 p-10 -> p-6 md:p-14 -->
-            <div class="clay-surface p-6 md:p-14 flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 md:w-16 md:h-16 clay-blue rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8">
-                        <i class="fa-solid fa-users-slash text-xl md:text-3xl icon-3d text-[#2C3552]"></i>
-                    </div>
-                    <h3 class="jua-font text-2xl md:text-3xl mb-4 md:mb-6">AI 대전환, 소외되는 사람들</h3>
-                    <ul class="space-y-3 md:space-y-4 font-bold text-base md:text-lg mb-8 md:mb-10 text-[#5A5045]">
-                        <li class="flex items-start gap-2 md:gap-3"><i class="fa-solid fa-circle-exclamation mt-1 text-[#8BB3D9]"></i> <span>노인 인구 급증 및 일자리 부족</span></li>
-                        <li class="flex items-start gap-2 md:gap-3"><i class="fa-solid fa-circle-exclamation mt-1 text-[#8BB3D9]"></i> <span>등록장애인 중 심한 장애 비율 약 37%</span></li>
-                        <li class="flex items-start gap-2 md:gap-3"><i class="fa-solid fa-circle-exclamation mt-1 text-[#8BB3D9]"></i> <span>출퇴근이 불가한 이들을 위한 재택 일자리 수요 폭증</span></li>
-                    </ul>
-                </div>
-                <div class="pt-6 md:pt-8 border-t-2 border-[#E8E2D5]">
-                    <h4 class="font-bold text-[#4A4036] mb-2 text-sm md:text-base">인간의 물리적 한계</h4>
-                    <p class="text-xs md:text-sm leading-relaxed">NCMEC 연간 아동성착취 의심 신고 3,600만 건. 소수 전문가의 수동 모니터링으로는 24시간 쏟아지는 방대한 규모(Volume)를 감당 불가.</p>
-                </div>
-            </div>
+<section class="ad-sec" id="edu"><div class="w">
+  <div class="ad-cols mn-edu">
+    <img src="/img/classroom.jpg" alt="온라인 안전 교육을 듣는 교실">
+    <div>
+      <h2 class="hd">학생 온라인 안전 교육. <span>학사모 캠페인으로 학생과 학부모가 함께 참여합니다.</span></h2>
+      <p class="lead">학생이 유해컨텐츠를 스스로 가려내도록 돕는 교육 컨텐츠를 학교와 교육청에 제안합니다.</p>
+      <div class="pts">
+        <div><b>학생</b><span>해로운 게시물을 알아보고 대처하는 방법을 배웁니다.</span></div>
+        <div><b>학부모</b><span>가정에서 자녀의 온라인 생활을 함께 살피는 방법을 안내받습니다.</span></div>
+        <div><b>학교와 교육청</b><span>학습 자료와 교사용 가이드를 받아 수업과 캠페인에 씁니다.</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
 
-            <!-- Right: Tech Limit -->
-            <div class="clay-dark p-6 md:p-14 flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 md:w-16 md:h-16 clay-pink rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8">
-                        <i class="fa-solid fa-fire text-xl md:text-3xl icon-3d text-[#4A2220]"></i>
-                    </div>
-                    <h3 class="jua-font text-2xl md:text-3xl mb-4 md:mb-6 text-[#FFB7B2]">통제 불능의 온라인 유해 환경</h3>
-                    <ul class="space-y-3 md:space-y-4 font-bold text-base md:text-lg mb-8 md:mb-10 text-[#D1CBC0]">
-                        <li class="flex items-start gap-2 md:gap-3"><i class="fa-solid fa-triangle-exclamation mt-1 text-[#F29C9F]"></i> <span>사이버도박 검거 청소년 29배 폭증</span></li>
-                        <li class="flex items-start gap-2 md:gap-3"><i class="fa-solid fa-triangle-exclamation mt-1 text-[#F29C9F]"></i> <span>청소년 디지털 그루밍 접근 경험률 19%</span></li>
-                        <li class="flex items-start gap-2 md:gap-3"><i class="fa-solid fa-triangle-exclamation mt-1 text-[#F29C9F]"></i> <span>전국 학교 딥페이크 사태 확산</span></li>
-                    </ul>
-                </div>
-                <div class="pt-6 md:pt-8 border-t-2 border-[#5A5D63]">
-                    <h4 class="font-bold text-[#FFB7B2] mb-2 text-sm md:text-base">기존 기술의 구조적 한계</h4>
-                    <p class="text-xs md:text-sm leading-relaxed text-[#A8A296]">단순 웹크롤링 및 고정 키워드 매칭 방식. 신종 은어, 우회 표현, 맥락이 숨겨진 딥페이크를 기존 시스템은 전혀 탐지하지 못함.</p>
-                </div>
-            </div>
-        </div>
+<section class="try mn-try" id="try"><div class="w">
+  <div><h2>설명보다 직접 써 보는 편이 빠릅니다.</h2><p>휴대폰으로 QR을 찍으면 체험 계정으로 바로 들어갑니다. 가입은 필요 없습니다.</p>
+    <div class="btns"><a class="pill gr lg" href="https://app.dragoneyes.co.kr/event?c=8c5fee4016" target="_blank" rel="noopener">라이브 체험하기</a><a class="pill wh lg" href="/inquiry.html">도입 문의</a></div></div>
+  <div class="qr"><img src="/img/qr_live.png" alt="라이브 체험 QR"><span>라이브 체험</span></div>
+</div></section>
 
-        <div class="mt-8 md:mt-12 clay-surface p-5 md:p-6 rounded-2xl md:rounded-3xl text-center">
-            <p class="jua-font text-xl md:text-3xl text-[var(--text-heading)]">
-                유해콘텐츠를 방치하는 것은 <span class="text-[#F29C9F]">아동학대(Child Abuse)</span>입니다.
-            </p>
-        </div>
-    </section>
-
-    <!-- Pipeline Section -->
-    <section id="solution" class="py-16 md:py-24 px-4 md:px-6 relative">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 md:mb-20">
-                <div class="inline-block clay-orange rounded-full px-4 md:px-6 py-1.5 md:py-2 mb-3 md:mb-4 font-bold text-xs md:text-sm tracking-widest uppercase">Pipeline</div>
-                <h2 class="jua-font text-3xl md:text-5xl text-[var(--text-heading)]">패러다임 전환: 기계가 찾고, 인간이 판단한다</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
-                <!-- Step 1 -->
-                <div class="clay-surface p-6 md:p-8 flex flex-col items-center text-center relative z-10">
-                    <div class="w-16 h-16 md:w-20 md:h-20 clay-blue rounded-full flex items-center justify-center mb-4 md:mb-6">
-                        <i class="fa-solid fa-magnifying-glass-chart text-2xl md:text-3xl icon-3d text-[#2C3552]"></i>
-                    </div>
-                    <div class="bg-[#E8E2D5] text-[10px] md:text-xs font-black px-3 py-1 rounded-full mb-3 md:mb-4">Phase 1</div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-3 md:mb-4">AI 자동 탐색</h3>
-                    <p class="font-bold text-xs md:text-sm leading-relaxed">드래곤파더(AI)가 주요 플랫폼 24시간 자가 진화 학습 및 13대 위험 카테고리 추적.</p>
-                </div>
-                
-                <!-- Step 2 -->
-                <div class="clay-surface p-6 md:p-8 flex flex-col items-center text-center relative z-10">
-                    <div class="w-16 h-16 md:w-20 md:h-20 clay-green rounded-full flex items-center justify-center mb-4 md:mb-6">
-                        <i class="fa-solid fa-filter text-2xl md:text-3xl icon-3d text-[#244638]"></i>
-                    </div>
-                    <div class="bg-[#E8E2D5] text-[10px] md:text-xs font-black px-3 py-1 rounded-full mb-3 md:mb-4">Phase 2</div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-3 md:mb-4">AI 1차 선별</h3>
-                    <p class="font-bold text-xs md:text-sm leading-relaxed">맥락을 분석하여 &#39;사람의 윤리적 판단&#39;이 명백히 필요한 소량의 대상만 정밀 필터링.</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="clay-surface p-6 md:p-8 flex flex-col items-center text-center relative z-10">
-                    <div class="w-16 h-16 md:w-20 md:h-20 clay-orange rounded-full flex items-center justify-center mb-4 md:mb-6">
-                        <i class="fa-solid fa-brain text-2xl md:text-3xl icon-3d text-[#523722]"></i>
-                    </div>
-                    <div class="bg-[#E8E2D5] text-[10px] md:text-xs font-black px-3 py-1 rounded-full mb-3 md:mb-4">Phase 3</div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-3 md:mb-4">인간의 최종 판정</h3>
-                    <p class="font-bold text-xs md:text-sm leading-relaxed">요원이 맥락과 의도를 읽고 최종 판정. 이 판단 데이터가 다시 AI를 정밀하게 학습시킴.</p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="clay-surface p-6 md:p-8 flex flex-col items-center text-center relative z-10">
-                    <div class="w-16 h-16 md:w-20 md:h-20 clay-pink rounded-full flex items-center justify-center mb-4 md:mb-6">
-                        <i class="fa-solid fa-shield-check text-2xl md:text-3xl icon-3d text-[#4A2220]"></i>
-                    </div>
-                    <div class="bg-[#E8E2D5] text-[10px] md:text-xs font-black px-3 py-1 rounded-full mb-3 md:mb-4">Phase 4</div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-3 md:mb-4">조치 및 연계</h3>
-                    <p class="font-bold text-xs md:text-sm leading-relaxed">증거용 신고 보고서 자동 생성 및 관계기관(방심위, 경찰 등) 즉시 연계 차단.</p>
-                </div>
-            </div>
-            
-            <div class="hidden md:block absolute top-1/2 left-[10%] right-[10%] h-4 bg-[#E8E2D5] rounded-full -z-0 transform -translate-y-1/2 shadow-inner"></div>
-        </div>
-    </section>
-
-    <!-- Unexpected Heroes Section -->
-    <section id="heroes" class="py-16 md:py-24 px-4 md:px-6 bg-[#EFEBE1]">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 md:mb-16">
-                <h2 class="jua-font text-3xl md:text-5xl text-[var(--text-heading)] mb-4 md:mb-6">예상치 못한 영웅들의 등장: 취약계층 직무</h2>
-                <p class="text-base md:text-xl font-bold text-[#7A6F64]">가장 쉬운 노동이 사회에서 가장 가치 있는 일이 되도록 설계했습니다.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-                <!-- 내부 패딩 반응형 p-10 -> p-8 -->
-                <div class="clay-green p-8 md:p-10 rounded-[32px] md:rounded-[40px] text-center flex flex-col items-center">
-                    <i class="fa-solid fa-ear-listen text-4xl md:text-5xl icon-3d text-[#244638] mb-5 md:mb-6"></i>
-                    <h3 class="jua-font text-xl md:text-2xl mb-3 md:mb-4">중증·시각장애인 직무<br><span class="text-sm md:text-lg opacity-80">(음성 UI)</span></h3>
-                    <p class="font-bold text-sm md:text-base leading-relaxed">출퇴근이 불가한 이들을 위한 100% 재택. 혁신적인 음성 지원(TTS/STT) 기술로 시각장애인 완벽 대응.</p>
-                </div>
-
-                <div class="clay-pink p-8 md:p-10 rounded-[32px] md:rounded-[40px] text-center flex flex-col items-center md:translate-y-8">
-                    <i class="fa-solid fa-house-chimney-user text-4xl md:text-5xl icon-3d text-[#4A2220] mb-5 md:mb-6"></i>
-                    <h3 class="jua-font text-xl md:text-2xl mb-3 md:mb-4">경력단절·한부모 가정<br><span class="text-sm md:text-lg opacity-80">(유연 근무)</span></h3>
-                    <p class="font-bold text-sm md:text-base leading-relaxed">시간과 장소의 제약이 없는 완벽히 유연한 업무 형태 지원. 육아와 경제활동의 병행 가능.</p>
-                </div>
-
-                <div class="clay-orange p-8 md:p-10 rounded-[32px] md:rounded-[40px] text-center flex flex-col items-center mt-0 md:mt-0">
-                    <i class="fa-solid fa-hand-pointer text-4xl md:text-5xl icon-3d text-[#523722] mb-5 md:mb-6"></i>
-                    <h3 class="jua-font text-xl md:text-2xl mb-3 md:mb-4">65세 이상 시니어<br><span class="text-sm md:text-lg opacity-80">(단순 UI)</span></h3>
-                    <p class="font-bold text-sm md:text-base leading-relaxed">큰 글씨와 아이콘 직접 터치 방식. 하루 3시간 단시간 근무로 노인 체력 친화적 설계.</p>
-                </div>
-            </div>
-            
-            <!-- Family Service Banner -->
-            <div class="mt-12 md:mt-20 clay-surface p-6 sm:p-8 md:p-12 flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-8 text-center md:text-left">
-                <div>
-                    <div class="inline-block bg-[#F29C9F] text-white text-[10px] md:text-xs font-black px-3 py-1 rounded-full mb-3 md:mb-4 shadow-sm">가족 안심 서비스</div>
-                    <h3 class="jua-font text-2xl md:text-3xl mb-3 md:mb-4">가족안심 알림 서비스</h3>
-                    <p class="font-bold text-sm md:text-base text-[#7A6F64] max-w-2xl leading-relaxed">
-                        시니어·장애인 모니터링 요원의 활동 여부를 가족 등 보호자에게 알려드리는 안부 구독 서비스입니다. 
-                        <strong>일하는 모습이 곧 안부가 됩니다.</strong> (월 10,000원)
-                    </p>
-                </div>
-                <div class="w-20 h-20 md:w-24 md:h-24 clay-pink rounded-full flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-heart text-3xl md:text-4xl icon-3d text-[#4A2220]"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Care System Section -->
-    <section class="py-16 md:py-24 px-4 md:px-6 max-w-7xl mx-auto">
-        <div class="text-center mb-10 md:mb-16">
-            <h2 class="jua-font text-3xl md:text-5xl text-[var(--text-heading)] mb-3 md:mb-4">보호를 넘어선 치유의 시스템 설계</h2>
-            <p class="text-base md:text-xl font-bold text-[#7A6F64]">유해물로부터 요원들의 심리를 완벽하게 보호합니다.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
-            <div class="clay-surface p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 md:gap-6">
-                <div class="w-14 h-14 md:w-16 md:h-16 clay-green rounded-2xl flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-stopwatch text-xl md:text-2xl icon-3d text-[#244638]"></i>
-                </div>
-                <div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-1 md:mb-2">노출 상한 설정 <span class="block sm:inline text-xs md:text-sm opacity-60 font-sans font-bold">(Exposure Limits)</span></h3>
-                    <p class="font-bold text-xs md:text-sm text-[#7A6F64]">요원 1인이 하루 처리하는 유해물 상한선을 15건으로 제한하여 심리 충격 원천 차단.</p>
-                </div>
-            </div>
-            
-            <div class="clay-surface p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 md:gap-6">
-                <div class="w-14 h-14 md:w-16 md:h-16 clay-blue rounded-2xl flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-arrows-rotate text-xl md:text-2xl icon-3d text-[#2C3552]"></i>
-                </div>
-                <div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-1 md:mb-2">순환 배정 <span class="block sm:inline text-xs md:text-sm opacity-60 font-sans font-bold">(Rotational Assignment)</span></h3>
-                    <p class="font-bold text-xs md:text-sm text-[#7A6F64]">특정 위험 카테고리(예: 폭력성)에 지속 노출되지 않도록 업무 자동 분산 및 로테이션.</p>
-                </div>
-            </div>
-
-            <div class="clay-surface p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 md:gap-6">
-                <div class="w-14 h-14 md:w-16 md:h-16 clay-dark rounded-2xl flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-eye-slash text-xl md:text-2xl icon-3d text-white"></i>
-                </div>
-                <div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-1 md:mb-2">AI 1차 블라인드 정화</h3>
-                    <p class="font-bold text-xs md:text-sm text-[#7A6F64]">명백히 잔혹한 시각 콘텐츠는 시스템이 텍스트 및 데이터 폼으로만 요원에게 전달.</p>
-                </div>
-            </div>
-
-            <div class="clay-surface p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 md:gap-6">
-                <div class="w-14 h-14 md:w-16 md:h-16 clay-orange rounded-2xl flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-mug-hot text-xl md:text-2xl icon-3d text-[#523722]"></i>
-                </div>
-                <div>
-                    <h3 class="jua-font text-xl md:text-2xl mb-1 md:mb-2">근태 및 정서 케어 시스템</h3>
-                    <p class="font-bold text-xs md:text-sm text-[#7A6F64]">스트레스 징후 선제 파악, 강제 휴식 권고 및 필요시 전문 심리 상담 연계.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 1석 3조 Gears & Standards -->
-    <section class="py-16 md:py-24 px-4 md:px-6 bg-[#EFEBE1]">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 md:mb-16">
-                <h2 class="jua-font text-3xl md:text-5xl text-[var(--text-heading)] mb-3 md:mb-4">1석 3조의 톱니바퀴</h2>
-                <p class="text-base md:text-xl font-bold text-[#7A6F64]">하나의 예산으로 세 가지 사회적 정책을 완성합니다.</p>
-            </div>
-
-            <div class="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-4 mb-16 md:mb-20">
-                <!-- Gear 1 -->
-                <div class="flex flex-col items-center text-center w-full md:w-1/3">
-                    <div class="w-24 h-24 md:w-32 md:h-32 clay-orange rounded-full flex items-center justify-center mb-4 md:mb-6 relative">
-                        <i class="fa-solid fa-gear text-4xl md:text-6xl icon-3d text-[#523722]"></i>
-                        <div class="absolute -right-1 -top-1 md:-right-2 md:-top-2 bg-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shadow-md font-black text-sm md:text-base">1</div>
-                    </div>
-                    <h3 class="jua-font text-2xl md:text-3xl mb-3 md:mb-4">복지 (Welfare)</h3>
-                    <ul class="text-left font-bold text-xs md:text-sm space-y-2 inline-block text-[#5A5045]">
-                        <li>- 중증장애인/시니어 직접 고용 창출</li>
-                        <li>- 기관 고용부담금(최대 66%) 대폭 절감</li>
-                        <li>- 중증장애인 &#39;1인당 2배수 인정&#39; 혜택</li>
-                    </ul>
-                </div>
-
-                <!-- Gear 2 -->
-                <div class="flex flex-col items-center text-center w-full md:w-1/3">
-                    <div class="w-24 h-24 md:w-32 md:h-32 clay-blue rounded-full flex items-center justify-center mb-4 md:mb-6 relative">
-                        <i class="fa-solid fa-gear text-4xl md:text-6xl icon-3d text-[#2C3552]"></i>
-                        <div class="absolute -right-1 -top-1 md:-right-2 md:-top-2 bg-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shadow-md font-black text-sm md:text-base">2</div>
-                    </div>
-                    <h3 class="jua-font text-2xl md:text-3xl mb-3 md:mb-4">안전 (Safety)</h3>
-                    <ul class="text-left font-bold text-xs md:text-sm space-y-2 inline-block text-[#5A5045]">
-                        <li>- 지역 아동 24시간 온라인 보호망 가동</li>
-                        <li>- 딥페이크 등 13대 위험 실시간 감시</li>
-                        <li>- 학사모 캠페인 연계 예방 교육</li>
-                    </ul>
-                </div>
-
-                <!-- Gear 3 -->
-                <div class="flex flex-col items-center text-center w-full md:w-1/3">
-                    <div class="w-24 h-24 md:w-32 md:h-32 clay-green rounded-full flex items-center justify-center mb-4 md:mb-6 relative">
-                        <i class="fa-solid fa-gear text-4xl md:text-6xl icon-3d text-[#244638]"></i>
-                        <div class="absolute -right-1 -top-1 md:-right-2 md:-top-2 bg-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shadow-md font-black text-sm md:text-base">3</div>
-                    </div>
-                    <h3 class="jua-font text-2xl md:text-3xl mb-3 md:mb-4">혁신 (Innovation)</h3>
-                    <ul class="text-left font-bold text-xs md:text-sm space-y-2 inline-block text-[#5A5045]">
-                        <li>- 공공기관 AI 혁신 구매 선도 사례 창출</li>
-                        <li>- 기관 ESG 성과 리포트 자동 산출</li>
-                        <li>- 배리어프리 AI 기술 생태계 구축</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Standards Badges -->
-            <div class="clay-surface p-6 md:p-8 rounded-2xl md:rounded-3xl text-center">
-                <h3 class="jua-font text-xl md:text-2xl mb-4 md:mb-6">국제 기관 가이드라인 및 규제 완벽 준수</h3>
-                <div class="flex flex-wrap justify-center gap-2 md:gap-4">
-                    <span class="bg-white text-[#7A6F64] font-bold px-3 md:px-4 py-1.5 md:py-2 rounded-full shadow-sm border border-[#E8E2D5] text-[10px] md:text-sm">NCMEC 가이드라인</span>
-                    <span class="bg-white text-[#7A6F64] font-bold px-3 md:px-4 py-1.5 md:py-2 rounded-full shadow-sm border border-[#E8E2D5] text-[10px] md:text-sm">WeProtect Global</span>
-                    <span class="bg-white text-[#7A6F64] font-bold px-3 md:px-4 py-1.5 md:py-2 rounded-full shadow-sm border border-[#E8E2D5] text-[10px] md:text-sm">IWF 글로벌 기준</span>
-                    <span class="bg-white text-[#7A6F64] font-bold px-3 md:px-4 py-1.5 md:py-2 rounded-full shadow-sm border border-[#E8E2D5] text-[10px] md:text-sm">Tech Coalition</span>
-                    <span class="bg-[#2C3552] text-white font-bold px-3 md:px-4 py-1.5 md:py-2 rounded-full shadow-sm text-[10px] md:text-sm">AI 기본법 사전 대응</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Campaign Section -->
-    <section class="py-16 md:py-24 px-4 md:px-6 max-w-7xl mx-auto text-center">
-        <div class="inline-block clay-pink rounded-full px-4 md:px-6 py-1.5 md:py-2 mb-4 md:mb-6 font-bold text-xs md:text-sm tracking-widest uppercase">Campaign</div>
-        <h2 class="jua-font text-3xl md:text-5xl text-[var(--text-heading)] mb-4 md:mb-6">학사모 캠페인: 모두가 감시자가 되는 예방 생태계</h2>
-        <p class="text-sm md:text-xl font-bold text-[#7A6F64] max-w-3xl mx-auto mb-10 md:mb-16 leading-relaxed">
-            소프트웨어적 차단을 넘어, 이용자와 보호자의 인식이 함께 바뀌어야 합니다.<br class="hidden md:block">
-            AI 도구로 스스로를 지키고 시니어/대학생 가디언즈가 함께 참여합니다.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 text-center md:text-left">
-            <div class="clay-surface p-6 md:p-8 flex flex-col items-center md:items-start">
-                <i class="fa-solid fa-children text-3xl md:text-4xl text-[#F29C9F] mb-3 md:mb-4"></i>
-                <h3 class="jua-font text-xl md:text-2xl mb-2">학생 (Student)</h3>
-                <p class="font-bold text-xs md:text-sm text-[#7A6F64] leading-relaxed">AI 위험 메시지 판별, 학습 도우미 활용으로 능동적 디지털 시민으로 성장. (봉사시간 연계)</p>
-            </div>
-            <div class="clay-surface p-6 md:p-8 flex flex-col items-center md:items-start">
-                <i class="fa-solid fa-house-chimney-user text-3xl md:text-4xl text-[#8BB3D9] mb-3 md:mb-4"></i>
-                <h3 class="jua-font text-xl md:text-2xl mb-2">학부모 (Parent)</h3>
-                <p class="font-bold text-xs md:text-sm text-[#7A6F64] leading-relaxed">가정 내 자녀 온라인 활동 안전 모니터링 연계 및 가족 단위 디지털 리터러시 강화.</p>
-            </div>
-            <div class="clay-surface p-6 md:p-8 flex flex-col items-center md:items-start">
-                <i class="fa-solid fa-school text-3xl md:text-4xl text-[#A2D9CE] mb-3 md:mb-4"></i>
-                <h3 class="jua-font text-xl md:text-2xl mb-2">교육기관 (School)</h3>
-                <p class="font-bold text-xs md:text-sm text-[#7A6F64] leading-relaxed">맞춤형 AI 기반 예방 교육 거점. 최신 위협 사례 실시간 전파 및 학군 단위 보호망 구축.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- B2B Service Section -->
-    <section id="b2b" class="py-16 md:py-24 px-4 md:px-6 bg-[#3A3D42] text-[#F7F4EE]">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-10 md:mb-16">
-                <h2 class="jua-font text-3xl md:text-5xl mb-4 md:mb-6">단순한 플랫폼을 떠나 사회 선순환 구조입니다.</h2>
-                <p class="text-sm md:text-xl font-bold text-[#A8A296]">교육청, 학교, 지자체, 일반 기업의 도입을 위한 역할 분담.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-                <div class="clay-surface text-[#4A4036] p-6 md:p-14">
-                    <h3 class="jua-font text-2xl md:text-3xl mb-6 md:mb-8 text-center border-b-2 border-[#E8E2D5] pb-4 md:pb-6">도입 기관의 역할</h3>
-                    <ul class="space-y-4 md:space-y-6 font-bold text-sm md:text-lg">
-                        <li class="flex items-center gap-3 md:gap-4"><i class="fa-solid fa-check text-xl md:text-2xl text-[#8BB3D9]"></i> <span>기관 명의 직접 고용 및 계약</span></li>
-                        <li class="flex items-center gap-3 md:gap-4"><i class="fa-solid fa-check text-xl md:text-2xl text-[#8BB3D9]"></i> <span>단순 월 급여 지급</span></li>
-                        <li class="flex items-center gap-3 md:gap-4"><i class="fa-solid fa-check text-xl md:text-2xl text-[#8BB3D9]"></i> <span>고용부담금 면제 및 ESG 실적 수령</span></li>
-                    </ul>
-                </div>
-                
-                <div class="clay-blue p-6 md:p-14">
-                    <h3 class="jua-font text-2xl md:text-3xl mb-6 md:mb-8 text-center border-b-2 border-black/10 pb-4 md:pb-6">드래곤아이즈의 역할</h3>
-                    <ul class="space-y-4 md:space-y-6 font-bold text-sm md:text-lg">
-                        <li class="flex items-center gap-3 md:gap-4"><i class="fa-solid fa-shield text-xl md:text-2xl text-[#2C3552]"></i> <span>AI 모니터링 시스템 전면 제공</span></li>
-                        <li class="flex items-center gap-3 md:gap-4"><i class="fa-solid fa-shield text-xl md:text-2xl text-[#2C3552]"></i> <span>대상 인력 추천 및 맞춤 교육 일체</span></li>
-                        <li class="flex items-center gap-3 md:gap-4"><i class="fa-solid fa-shield text-xl md:text-2xl text-[#2C3552]"></i> <span>근태 관리 및 자동 성과 보고서 생성</span></li>
-                        <li class="flex items-center gap-3 md:gap-4"><i class="fa-solid fa-shield text-xl md:text-2xl text-[#2C3552]"></i> <span>요원 멘탈 케어 및 결원 즉시 대체</span></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="mt-12 md:mt-20 text-center">
-                <h3 class="jua-font text-2xl md:text-3xl mb-4 md:mb-8">도입·제휴 문의</h3>
-                <p class="mb-6 md:mb-10 text-xs md:text-base text-[#D1CBC0] font-bold">교육청·학교·기관 도입, 총판·파트너 제휴, 서비스 이용 문의를 환영합니다.</p>
-                <a href="mailto:support@dragoneyes.co.kr" class="clay-btn clay-green text-[#244638] text-base md:text-2xl px-6 md:px-10 py-3 md:py-4 shadow-lg hover:scale-105">
-                    <i class="fa-solid fa-envelope mr-2"></i> support@dragoneyes.co.kr
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-[#1A1C1E] text-[#8C9296] py-10 md:py-12 px-4 md:px-6 text-xs md:text-sm">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
-            <div class="w-full">
-                <div class="flex items-center justify-center md:justify-start gap-2 mb-4 md:mb-6">
-                    <div class="w-6 h-6 md:w-8 md:h-8 bg-[#244638] rounded-full flex items-center justify-center">
-                        <i class="fa-solid fa-eye text-white text-[10px] md:text-xs"></i>
-                    </div>
-                    <span class="jua-font text-lg md:text-xl text-white">DragonEyes</span>
-                </div>
-                <div class="flex justify-center md:justify-start gap-4 font-bold text-white mb-4 md:mb-6">
-                    <a href="/terms.html" class="hover:text-[#B5EAD7] transition-colors">이용약관</a>
-                    <a href="/privacy.html" class="hover:text-[#B5EAD7] transition-colors">개인정보처리방침</a>
-                    <a href="/refund.html" class="hover:text-[#B5EAD7] transition-colors">결제·환불정책</a>
-                </div>
-                <div class="space-y-1.5 font-bold text-center md:text-left leading-relaxed">
-                    <p>드래곤아이즈 주식회사 | 대표이사 정미옥 | 사업자등록번호 238-86-03926</p>
-                    <p>서울특별시 동작구 시흥대로 606, 오피스동 411호 (신대방동, 동작 협성휴포레 시그니처)</p>
-                    <p>TEL: <a href="tel:070-5100-0994" class="text-white hover:underline">070-5100-0994</a> | EMAIL: <a href="mailto:support@dragoneyes.co.kr" class="text-white hover:underline">support@dragoneyes.co.kr</a></p>
-                </div>
-            </div>
-            <div class="w-full md:w-auto text-center md:text-right font-bold flex flex-col justify-end h-full mt-4 md:mt-0 pt-6 md:pt-0 border-t border-gray-700 md:border-none">
-                <p class="mb-3 md:mb-2 leading-relaxed">우리 사회의 가장 소외된 이들이, 가장 소중한 미래를 지켜냅니다.<br class="hidden md:block">이것이 진정한 <strong class="text-white">&#39;배리어프리 AI 시대&#39;</strong>입니다.</p>
-                <p>© 2026 DragonEyes Inc. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+<section class="ad-x"><div class="w">
+  <a href="/products/esg/"><div><b>기록을 ESG 보고서로 이어 쓰시나요</b><span>국제 표준을 따르는 플랫폼과 전문가가 함께하는 ESG 컨설팅을 보세요.</span></div><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13h14M14 7l6 6-6 6" stroke="#0E2033" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div></section>
+</main>
+<footer id="foot"><div class="w">
+  <div><img src="/assets/logo_mark.png" alt="드래곤아이즈"><p class="co"><span>드래곤아이즈 주식회사</span><span>대표이사 정미옥</span><span>사업자등록번호 238-86-03926</span></p><p class="co"><span>서울특별시 동작구 시흥대로 606, 오피스동 411호</span><span>대표전화 070-5100-0994</span><span>support@dragoneyes.co.kr</span></p><p class="cr">© 2026 드래곤아이즈 주식회사</p><p class="cr ai">사진은 이해를 돕기 위해 AI로 만든 연출 이미지입니다.</p></div>
+  <nav aria-label="바닥 메뉴"><a href="/about.html">회사소개</a><a href="/activities.html">회사 활동</a><a href="/inquiry.html">도입 안내</a><a href="/apply.html">일자리 지원</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보처리방침</a><a href="/refund.html">결제 및 환불정책</a></nav>
+</div></footer>
+<a class="fab pill gr lg" href="/inquiry.html">도입 문의</a>
+<script src="/site.js?v=8db7c3f9"></script>
 
 </body>
 </html>

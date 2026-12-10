@@ -1,422 +1,215 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="/assets/favicon.png">
-    <meta name="description" content="드래곤아이즈 주식회사 — AI Agent 기반 온라인 유해컨텐츠 모니터링(DragonEyes)과 농식품 공급망 AI(K-Chain). 취약계층 재택 AI 일자리와 아동·청소년 온라인 안전을 한 사업으로.">
-    <title>DragonEyes | Enterprise AI Agents</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Noto+Sans+KR:wght@300;400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0a0a0f;
-            --neon-cyan: #0ff;
-            --neon-blue: #1c3553;
-            --neon-green: #2e8555;
-            --neon-orange: #ff5500;
-            --neon-red: #ff003c;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: #fff;
-            font-family: 'Noto Sans KR', sans-serif;
-            overflow-x: hidden;
-            margin: 0;
-        }
-
-        .cyber-font { font-family: 'Share Tech Mono', monospace; }
-        .orbitron { font-family: 'Orbitron', sans-serif; }
-
-        #matrix-canvas {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -2;
-            opacity: 0.2;
-            pointer-events: none;
-        }
-
-        .bg-grid {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image: 
-                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* 모바일 호환을 위해 clip-path 크기 조정 */
-        .software-card {
-            position: relative;
-            background: rgba(10, 10, 15, 0.6);
-            backdrop-filter: blur(10px);
-            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: flex;
-            text-decoration: none;
-            color: white;
-            z-index: 10;
-        }
-
-        @media (min-width: 768px) {
-            .software-card {
-                clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px);
-            }
-        }
-
-        .software-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(45deg, transparent 20%, rgba(255,255,255,0.05) 50%, transparent 80%);
-            z-index: -1;
-            transition: opacity 0.4s;
-            opacity: 0;
-        }
-
-        .software-card:hover {
-            transform: scale(1.02) translateY(-5px);
-            z-index: 20;
-        }
-        .software-card:hover::before { opacity: 1; }
-
-        .theme-dragon {
-            border-top: 2px solid var(--neon-cyan);
-            border-left: 2px solid var(--neon-cyan);
-            box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.05), 0 5px 20px rgba(0, 255, 255, 0.05);
-        }
-        .theme-dragon:hover {
-            box-shadow: inset 0 0 50px rgba(0, 255, 255, 0.15), 0 20px 60px rgba(0, 255, 255, 0.3);
-            border-color: #fff;
-        }
-
-        .theme-kchain {
-            border-bottom: 2px solid var(--neon-orange);
-            border-right: 2px solid var(--neon-orange);
-            box-shadow: inset 0 0 30px rgba(255, 85, 0, 0.05), 0 5px 20px rgba(255, 85, 0, 0.05);
-        }
-        .theme-kchain:hover {
-            box-shadow: inset 0 0 50px rgba(255, 85, 0, 0.15), 0 20px 60px rgba(255, 85, 0, 0.3);
-            border-color: #fff;
-        }
-
-        .text-glow-cyan { text-shadow: 0 0 10px var(--neon-cyan); }
-        .text-glow-orange { text-shadow: 0 0 10px var(--neon-orange); color: var(--neon-orange); }
-
-        .cyber-badge {
-            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-            text-transform: uppercase;
-        }
-
-        .lang-btn {
-            background: rgba(0,255,255,0.1);
-            border: 1px solid var(--neon-cyan);
-            color: var(--neon-cyan);
-            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-            transition: all 0.2s;
-        }
-        .lang-btn:hover {
-            background: var(--neon-cyan);
-            color: #000;
-            box-shadow: 0 0 15px var(--neon-cyan);
-        }
-
-        .logo-d { position: relative; }
-        .logo-eye {
-            position: absolute;
-            top: 50%; left: 45%;
-            transform: translate(-50%, -50%);
-            background-color: var(--neon-green);
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .logo-pupil {
-            background-color: #050a10;
-            border-radius: 50%;
-        }
-        
-        .image-placeholder {
-            position: relative;
-            background-color: rgba(20, 20, 25, 0.8);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        /* 모바일 터치 디바이스를 위한 호버 보정 */
-        @media (hover: none) {
-            .software-card::before { opacity: 0.5; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>드래곤아이즈 | 사람과 함께 일하는 AI Agent 솔루션</title>
+<meta name="description" content="드래곤아이즈는 사람과 함께 일하는 AI Agent 솔루션을 만듭니다. 취약계층 재택 일자리를 만드는 온라인 모니터링과 ESG 컨설팅, 스튜디오, K-Chain을 소개합니다.">
+<link rel="canonical" href="https://dragoneyes.co.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="드래곤아이즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="드래곤아이즈 | 사람과 함께 일하는 AI Agent 솔루션">
+<meta property="og:description" content="드래곤아이즈는 사람과 함께 일하는 AI Agent 솔루션을 만듭니다. 취약계층 재택 일자리를 만드는 온라인 모니터링과 ESG 컨설팅, 스튜디오, K-Chain을 소개합니다.">
+<meta property="og:url" content="https://dragoneyes.co.kr/">
+<meta property="og:image" content="https://dragoneyes.co.kr/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="/site.css?v=8db7c3f9">
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="w">
+  <a href="/"><img src="/assets/logo_mark.png" alt="드래곤아이즈"></a>
+  <nav id="nav" aria-label="주 메뉴"><a href="/products/dragoneyes/">모니터링</a><a href="/products/esg/">ESG 컨설팅</a><a href="/products/studio/">스튜디오</a><a href="/products/kchain/">K-Chain</a><a href="/partners.html">파트너십</a><a href="/activities.html">회사 활동</a><a href="/about.html">회사소개</a><a class="nav-login" href="https://app.dragoneyes.co.kr">로그인</a></nav>
+  <div class="r"><a href="https://app.dragoneyes.co.kr">로그인</a><a class="pill nv" href="/inquiry.html">도입 문의</a><button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><i></i><i></i><i></i></button></div>
+</div></header>
+<main id="main">
+<section class="hero" id="hero">
+  <img src="/img/hero.jpg" alt="집에서 노트북으로 일하는 시니어 모니터링 요원">
+  <div class="copy">
+    <h1><span>AI가 일자리를<br>빼앗는 시대에서,</span>일자리를 만드는<br>AI 시대로.</h1>
+    <p>드래곤아이즈는 사람과 함께 일하는 AI Agent 솔루션을 만듭니다. AI가 찾고, 장애인과 시니어 재택 요원이 판정합니다.</p>
+    <div class="btns"><a class="pill gr lg" href="#try">라이브 체험하기</a><a class="pill wh lg" href="#pt">도입과 파트너십 문의</a></div>
+  </div>
+  <aside class="judge" aria-label="판정 화면 예시">
+    <div class="from"><i></i>AI Agent가 찾았습니다<em>방금</em></div>
+    <blockquote>“용돈 필요한 학생만 연락 주세요. 하루면 됩니다.”</blockquote>
+    <div class="tags"><b>청소년 유인 의심</b><b>커뮤니티 게시글</b></div>
+    <div class="act"><span class="on">유해</span><span>정상</span><span>보류</span></div>
+    <div class="done"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#0E9469"/><path d="M4.600 8.200l2.200 2.200 4.600-4.800" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>요원이 판정했고, 보고서에 기록됐습니다</div>
+    <small>화면 예시</small>
+  </aside>
+</section>
 
-    <canvas id="matrix-canvas"></canvas>
-    <div class="bg-grid"></div>
+<section class="four" id="four"><div class="w">
+  <h2 class="hd">네 가지 AI Agent 솔루션을 만듭니다. <span>그 중심에 모니터링과 ESG 컨설팅이 있습니다.</span></h2>
+  <div class="bento">
+    <a class="t s7" href="#mon"><h3>드래곤아이즈 모니터링<span class="tag">주력</span></h3><p>온라인 유해컨텐츠와 우리회사 키워드를 AI가 찾고, 취약계층 재택 요원이 확인합니다. 일자리와 온라인 안전, 회사에 도움이 되는 일을 함께 만듭니다.</p><span class="go"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5L11 7l-3.500 3.500" stroke="#0E2033" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="v"><div class="ui"><div class="h">오늘 판정할 게시물<em>화면 예시</em></div>
+        <div class="row"><span class="chip r">불법 도박</span>청소년 대상 홍보 게시글<s>판정 완료</s></div>
+        <div class="row"><span class="chip y">유인 의심</span>용돈을 미끼로 한 연락 요청<s>검토 중</s></div>
+        <div class="row"><span class="chip r">딥페이크</span>합성 의심 이미지 공유 글<s>기관 신고</s></div>
+        <div class="row"><span class="chip g">정상</span>학교 행사 후기<s>판정 완료</s></div></div></div></a>
+    <a class="t s5 nr tint-s" href="#esg"><h3>드래곤아이즈 ESG 컨설팅<span class="tag">주력</span></h3><p>국제 표준을 준수하는 플랫폼에 ESG 전문가가 컨설턴트로 참여합니다. 모니터링의 고용과 활동 기록도 ESG 지표로 이어집니다.</p><span class="go"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5L11 7l-3.500 3.500" stroke="#0E2033" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="v"><div class="paper" style="width:84%;margin:0 auto"><strong>ESG 성과 보고서<em>화면 예시</em></strong>
+        <div class="esgrow" style="--n:58%;--k:#0E9469"><u>E</u><i></i>환경</div>
+        <div class="esgrow" style="--n:86%;--k:#3D6ED1"><u>S</u><i></i>사회</div>
+        <div class="esgrow" style="--n:70%;--k:#C4912D"><u>G</u><i></i>지배구조</div><div style="height:30px"></div></div></div></a>
+    <a class="t s6 ph nb" href="/products/studio/"><img src="/img/studio.jpg" alt="대본과 편집 화면이 놓인 작업 책상"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5L11 7l-3.500 3.500" stroke="#0E2033" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>드래곤아이즈 스튜디오</h3><p>아마추어 작가가 자기 이야기를 드라마, 영화, 쇼츠의 가이드 영상으로 만들어 봅니다.</p></div></a>
+    <a class="t s6 ph nr nb" href="/products/kchain/"><img src="/img/market.jpg" alt="새벽 농수산물 도매시장" style="object-position:70% 40%"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5L11 7l-3.500 3.500" stroke="#0E2033" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>K-Chain</h3><p>생산자부터 소비자까지, 농수산물 거래의 모든 관계자를 전자 전표로 잇습니다.</p></div></a>
+  </div>
+</div></section>
 
-    <header class="fixed top-0 w-full z-50 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-gray-800">
-        <!-- 반응형 패딩 적용 px-4 md:px-6 py-2 md:py-3 -->
-        <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-2 md:py-3 flex items-center justify-between">
-            
-            <div class="flex flex-col select-none cursor-pointer">
-                <div class="flex items-baseline leading-none">
-                    <!-- 로고 폰트 반응형 적용 (text-3xl -> text-5xl) -->
-                    <div class="logo-d text-3xl md:text-5xl font-black text-[#1c3553] tracking-tighter orbitron">
-                        D
-                        <div class="logo-eye w-[8px] h-[14px] md:w-[14px] md:h-[22px]"><div class="logo-pupil w-[2px] h-[6px] md:w-[4px] md:h-[12px]"></div></div>
-                    </div>
-                    <span class="text-xl md:text-[32px] font-black text-[#1c3553] tracking-tight ml-[-1px] md:ml-[-2px] orbitron">ragon</span>
-                    <span class="text-xl md:text-[32px] font-black text-[#2e8555] tracking-tight orbitron">Eyes</span>
-                </div>
-                <span class="text-[#8c9296] text-[7px] md:text-[9px] tracking-[0.1em] md:tracking-[0.15em] font-bold mt-1 ml-1 cyber-font">AI AGENT ONLINE SAFETY</span>
-            </div>
+<section class="mon" id="mon">
+<div class="say"><div class="w">
+  <p>온라인에는 아이들이 보면 안 되는 것이 매일 올라옵니다. AI는 그것을 찾아내지만, 무엇이 해로운지 가려내는 일은 사람의 몫입니다. <b>드래곤아이즈는 그 사람의 자리를 장애인과 시니어의 재택 일자리로 만듭니다.</b></p>
+  <img src="/img/kids_morning.jpg" alt="등굣길을 걷는 아이들의 뒷모습">
+</div></div>
+<div class="w">
+  <h2 class="hd">드래곤아이즈 모니터링. <span>찾는 일은 AI가, 판단은 사람이 합니다.</span></h2>
+  <p class="lead">취약계층에게 AI 기술 기반의 온라인 모니터링 일자리를 제공하는 솔루션입니다. 온라인 안전 모니터링에 더해 우리회사 키워드 모니터링까지 맡길 수 있습니다.</p>
+  <ol class="steps">
+    <li><b>1단계</b><h3>AI Agent가 찾습니다</h3><p>여러 플랫폼을 24시간 살피며 의심스러운 게시물을 골라냅니다.</p></li>
+    <li><b>2단계</b><h3>재택 요원이 판정합니다</h3><p>사람이 맥락을 읽고 해로운지 아닌지 최종 판정합니다.</p></li>
+    <li><b>3단계</b><h3>보고서로 정리됩니다</h3><p>판정 결과가 주간, 월간 보고서로 자동 정리됩니다.</p></li>
+    <li><b>4단계</b><h3>ESG 지표로 쌓입니다</h3><p>고용과 활동 기록이 ESG 보고서의 근거 자료가 됩니다.</p></li>
+  </ol>
+  <div class="bento">
+    <div class="t s7 ph"><img src="/img/wheelchair_desk.jpg" alt="집에서 일하는 휠체어 이용 요원" style="object-position:62% 40%"><div><h3>일은 집에서 합니다</h3><p>출퇴근이 어려운 중증장애인과 시니어가 재택으로 일합니다. 고용은 도입 기업/기관이 직접 합니다.</p></div></div>
+    <div class="t s5 nr edu"><h3>학생 온라인 안전 교육</h3><p>학생이 유해컨텐츠를 스스로 가려내도록 돕는 교육 컨텐츠를 학교에 제안합니다.</p><div class="v"><img src="/img/classroom.jpg" alt="온라인 안전 교육을 듣는 교실"></div></div>
+    <div class="t s12 nr tint-g km"><div class="km-tx"><span class="km-pre">온라인 안전 모니터링에 더해</span><h3><em>‘우리회사 키워드 모니터링’</em> 기능으로 회사에 도움이 되는 온라인 모니터링 업무를 시작해 보세요.</h3><p>회사와 제품, 지역 키워드의 온라인 반응과 경향을 같은 방식으로 살핍니다. AI Agent가 찾고, 재택 요원이 확인해 보고서로 정리합니다.</p><a class="txl" href="/inquiry.html#kw">처리 과정 예시 보기</a></div>
+      <div class="ui km-ui" aria-label="우리회사 키워드 모니터링 화면 예시"><div class="h">우리회사 키워드<em>화면 예시</em></div>
+        <div class="km-top"><div class="kw"><span>회사 이름</span><span>대표 제품</span><span>매장 후기</span></div><div class="bars" aria-hidden="true"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i class="on" style="height:92%"></i><i style="height:74%"></i></div></div>
+        <div class="row"><span class="chip g">대표 제품</span>새 사용 후기 글<s>확인 완료</s></div>
+        <div class="row"><span class="chip y">매장 후기</span>커뮤니티 방문 후기<s>확인 중</s></div>
+        <div class="row"><span class="chip n">회사 이름</span>이번 주 언급 경향<s>주간 보고서</s></div></div></div>
+    <div class="t s12 nr nb kx-tile"><h3>예를 들면 이렇게 씁니다.</h3>
+      <div class="kx"><div class="kx-h"><span>이런 곳이라면</span><span>이런 키워드를 등록하고</span><span>이런 내용을 받아 봅니다</span></div>
+        <div class="kx-r"><b>식품, 생활용품 제조사</b><div class="kw"><span>제품 이름</span><span>경쟁 제품</span><span>사용 후기</span></div><p>신제품 후기의 만족과 불만 경향, 경쟁 제품과 비교한 글</p></div>
+        <div class="kx-r"><b>유통, 매장 운영</b><div class="kw"><span>매장 이름</span><span>배송</span><span>환불</span></div><p>매장별 방문 후기, 반복해서 올라오는 배송과 환불 불만</p></div>
+        <div class="kx-r"><b>금융, 플랫폼</b><div class="kw"><span>회사 이름 사칭</span><span>가짜 이벤트</span><span>불법 광고</span></div><p>회사 이름을 사칭한 글과 가짜 광고로 의심되는 글</p></div>
+        <div class="kx-r"><b>주류, 게임처럼 청소년 보호가 필요한 업종</b><div class="kw"><span>대리구매</span><span>청소년</span><span>불법 판매</span></div><p>청소년에게 잘못 유통되는 정황이 보이는 글</p></div>
+        <div class="kx-r"><b>관광, 레저</b><div class="kw"><span>시설 이름</span><span>외국인 후기</span><span>안전</span></div><p>방문 후기의 경향, 안전과 관련해 확인이 필요한 글</p></div>
+        <div class="kx-r"><b>지자체, 공공기관</b><div class="kw"><span>지역 축제</span><span>명소</span><span>민원</span></div><p>축제와 명소에 대한 반응, 허위정보로 의심되는 글</p></div></div>
+      <p class="kx-n">글과 수치는 예시입니다. 등록한 키워드와 통계는 다른 고객사에 공유하지 않습니다.</p></div>
+  </div>
+  <p class="more-l"><a class="txl" href="/products/dragoneyes/">모니터링 자세히 보기</a></p>
+</div></section>
 
-            <div class="flex items-center gap-2 md:gap-4">
-                <button id="langToggleBtn" class="lang-btn px-2 md:px-4 py-1 md:py-1.5 cyber-font text-xs md:text-sm font-bold flex items-center gap-1 md:gap-2">
-                    <span id="currentLangLabel">KR</span>
-                    <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                    <span id="targetLangLabel" class="opacity-50">EN</span>
-                </button>
-            </div>
-        </div>
-    </header>
+<section class="who" id="who"><div class="w">
+  <h2 class="hd">누가 도입합니까.</h2>
+  <div class="list">
+    <a href="/inquiry.html"><h3>기업</h3><p>장애인을 재택 직무로 직접 고용하고, 우리회사 키워드 모니터링과 ESG 보고서를 함께 씁니다.</p><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13h14M14 7l6 6-6 6" stroke="#0E2033" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="/inquiry.html"><h3>지자체와 공공기관</h3><p>쉽고 안전한 재택 복지 일자리를 늘리고, 우리 지역 키워드 경향을 받아 봅니다.</p><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13h14M14 7l6 6-6 6" stroke="#0E2033" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="/products/dragoneyes/#edu"><h3>교육청과 학교</h3><p>학생 온라인 안전을 지키고, 학사모 캠페인으로 학생과 학부모가 함께 참여합니다.</p><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13h14M14 7l6 6-6 6" stroke="#0E2033" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="/inquiry.html"><h3>대학</h3><p>연구 과제, 설문, 성과 지표를 한곳에서 관리하고 모니터링 데이터를 연구에 씁니다.</p><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13h14M14 7l6 6-6 6" stroke="#0E2033" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</div></section>
 
-    <!-- 여백 반응형 적용 (pt-24 -> pt-32, px-4 -> px-6) -->
-    <main class="flex-grow pt-24 md:pt-32 pb-16 md:pb-20 px-4 md:px-6 flex flex-col justify-center max-w-screen-2xl mx-auto w-full">
-        
-        <div class="text-center mb-10 md:mb-16 relative z-10 mt-6 md:mt-0">
-            <!-- 폰트 크기 반응형 세분화 -->
-            <h1 class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black mb-3 md:mb-4 orbitron tracking-wide text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
-                <span class="lang-text" data-ko="AI Agent와 함께하는 세상" data-en="A World with AI Agents">AI Agent와 함께하는 세상</span> 
-                <br class="hidden sm:block"/>
-                <span class="text-glow-cyan lang-text block sm:inline mt-1 sm:mt-0" data-ko="드래곤아이즈가 만들어 갑니다" data-en="Created by DragonEyes">드래곤아이즈가 만들어 갑니다</span>
-            </h1>
-            <p class="text-gray-400 max-w-2xl mx-auto mt-4 md:mt-6 text-xs sm:text-sm md:text-base cyber-font lang-text leading-relaxed" 
-               data-ko="완벽한 생태계 제어를 위해 설계된 개발 소프트웨어 솔루션입니다. 상세 정보를 보려면 모듈을 선택하십시오."
-               data-en="Development software solutions engineered for total ecosystem control. Select a module to initialize details.">
-                완벽한 생태계 제어를 위해 설계된 개발 소프트웨어 솔루션입니다. 상세 정보를 보려면 모듈을 선택하십시오.
-            </p>
-        </div>
+<section class="ad" id="adopt"><div class="w">
+  <h2 class="hd">도입 안내. <span>도입하려는 기업/기관과 일하려는 분을 따로 안내합니다.</span></h2>
+  <div class="ad-doors">
+    <a class="ad-door" href="/inquiry.html"><span class="ad-for">기업, 지자체, 공공기관, 교육청, 대학</span><h3>모니터링을 도입하려는 기업/기관</h3><p>기본 정보를 남기시면 담당 파트너 또는 드래곤아이즈가 도입 상담을 드립니다.</p>
+      <ol class="ad-flow" aria-label="도입 절차"><li>도입 문의</li><li>도입 상담</li><li>채용</li><li>직무 교육</li><li>운영</li></ol>
+      <span class="pill nv lg">도입 문의</span></a>
+    <a class="ad-door p" href="/apply.html"><img src="/img/hero_c.jpg" alt="집에서 노트북으로 일하는 시니어 요원"><span class="ad-for">장애인, 시니어, 취약계층</span><h3>모니터링 일을 하고 싶은 분</h3><p>집에서 온라인으로 아이와 어르신을 지키는 일입니다. 본인이나 가족, 소속 단체가 지원할 수 있습니다.</p>
+      <span class="pill gr lg">모니터링 일자리 지원</span></a>
+  </div>
+</div></section>
 
-        <!-- 갭 축소 gap-8 -> gap-16 -->
-        <div class="flex flex-col gap-8 md:gap-16 w-full perspective-1000">
-            
-            <!-- PRODUCT 1: DragonEyes -->
-            <a href="/products/dragoneyes/" class="software-card theme-dragon flex-col md:flex-row group min-h-[300px] md:min-h-[400px]">
-                
-                <div class="w-full md:w-1/2 min-h-[200px] md:min-h-[250px] image-placeholder border-b md:border-b-0 md:border-r border-[#0ff]/30">
-                    <!-- 모바일에서는 투명도를 높게(opacity-80) 설정하여 잘 보이도록 수정 -->
-                    <img src="/assets/img/dragoneyes_card.webp" alt="DragonEyes Dashboard" class="absolute w-full h-full object-cover opacity-80 md:opacity-60 group-hover:opacity-100 transition-opacity duration-500">
-                    <span class="text-[#0ff]/30 cyber-font text-xs md:text-sm z-10">[ IMAGE_MODULE_LEFT ]</span>
-                </div>
+<section class="esg" id="esg"><div class="w">
+  <div class="txt">
+    <h2 class="hd">드래곤아이즈 ESG 컨설팅. <span>국제 표준을 따르는 플랫폼에 ESG 전문가가 함께합니다.</span></h2>
+    <div class="pts">
+      <div><b>국제 표준과 전문가</b><span>드래곤아이즈 ESG 플랫폼은 국제 표준을 준수하고, 최고 수준의 ESG 전문가들이 컨설턴트로 참여합니다.</span></div>
+      <div><b>세 가지 컨설팅</b><span>Global 비즈니스 기업, 국내 Enterprise 기업, 표준형 보고서가 맞는 중소, 중견기업에 맞춰 진행합니다.</span></div>
+      <div><b>나라별 공시 의무</b><span>국내 의무화 일정과 진출한 나라의 공시 제도를 함께 확인합니다.</span></div>
+      <div><b>모니터링과 이어집니다</b><span>취약계층 고용과 활동 기록이 사회 영역 지표의 근거 자료로 정리됩니다. ESG만 따로 쓸 수도 있습니다.</span></div>
+    </div>
+    <div class="btns eg-hb"><a class="pill nv lg" href="/products/esg/">ESG 컨설팅 알아보기</a><a class="txl" href="/products/esg/#world">나라별 공시 현황 보기</a></div>
+  </div>
+  <div class="paper"><div class="tabs"><span>개요</span><span>환경</span><span class="on">사회</span><span>지배구조</span><em>화면 예시</em></div>
+    <strong>ESG 성과 보고서</strong>
+    <div class="esgrow" style="--n:58%;--k:#0E9469"><u>E</u><i></i>환경</div>
+    <div class="esgrow" style="--n:86%;--k:#3D6ED1"><u>S</u><i></i>사회</div>
+    <div class="esgrow" style="--n:70%;--k:#C4912D"><u>G</u><i></i>지배구조</div>
+    <div class="src"><div><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#0E9469"/><path d="M4.600 8.200l2.200 2.200 4.600-4.800" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>장애인 고용 현황<s>모니터링에서 가져옴</s></div><div><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#0E9469"/><path d="M4.600 8.200l2.200 2.200 4.600-4.800" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>재택 근무 활동 기록<s>주간 보고서에서 가져옴</s></div><div><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#0E9469"/><path d="M4.600 8.200l2.200 2.200 4.600-4.800" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>아동과 청소년 보호 활동<s>판정 기록에서 가져옴</s></div><div><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#0E9469"/><path d="M4.600 8.200l2.200 2.200 4.600-4.800" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>지역 사회 일자리 기여<s>고용 기록에서 가져옴</s></div></div><div class="eg-stds"><b>표준 대조표</b><span>GRI</span><span>IFRS S1, S2</span><span>KSSB</span><span>ESRS</span><span>UN SDGs</span></div></div>
+</div></section>
 
-                <!-- 내부 패딩 반응형 p-6 -> p-12 -->
-                <div class="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-between relative z-10">
-                    <div class="absolute top-4 left-4 w-6 h-6 md:w-10 md:h-10 border-t-2 border-l-2 border-[#0ff] opacity-50 group-hover:opacity-100 transition-opacity"></div>
-                    <div class="absolute bottom-4 right-4 w-6 h-6 md:w-10 md:h-10 border-b-2 border-r-2 border-[#0ff] opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<section class="more" id="more"><div class="w">
+  <h2 class="hd">같은 방식으로 두 가지를 더 만듭니다. <span>현장을 아는 사람과 AI Agent가 함께 일합니다.</span></h2>
+  <div class="two">
+    <article><h3>드래곤아이즈 스튜디오</h3><p>아마추어 작가가 자기 이야기를 드라마, 영화, 쇼츠의 가이드 영상으로 만들어 볼 수 있는 서비스입니다.</p>
+      <div class="vis"><img src="/img/studio.jpg" alt="대본과 편집 화면이 놓인 작업 책상"><div class="fmt"><span>드라마</span><span>영화</span><span class="on">쇼츠</span></div><small>화면 예시</small></div>
+      <div class="pts"><div><b>이야기에서 시작합니다</b><span>써 둔 이야기를 장면으로 나누어 영상으로 옮깁니다.</span></div><div><b>형식을 고릅니다</b><span>드라마, 영화, 쇼츠 가운데 이야기에 맞는 형식으로 만듭니다.</span></div><div><b>먼저 눈으로 확인합니다</b><span>제작에 들어가기 전에 가이드 영상으로 내 이야기를 봅니다.</span></div></div>
+      <a class="txl" href="/products/studio/">스튜디오 자세히 보기</a></article>
+    <article><h3>K-Chain</h3><p>농수산물 유통의 통합 거버넌스 서비스입니다. 생산자부터 소비자, 국세청과 지자체까지 모든 관계자를 전자 전표로 잇습니다.</p>
+      <div class="vis chain" role="img" aria-label="전자 전표가 생산자, 중도매인, 청과법인, 물류, 창고, 소비자와 국세청, 지자체를 잇는 그림">
+        <div class="r gov"><span class="nd">국세청</span><span class="nd">지자체</span></div>
+        <div class="bus"><b>전자 전표</b></div>
+        <div class="r mkt"><span class="nd">생산자</span><span class="nd">중도매인</span><span class="nd">청과법인</span><span class="nd">물류</span><span class="nd">창고</span><span class="nd">소비자</span></div></div>
+      <div class="pts"><div><b>거래를 투명하게</b><span>거래마다 전자 전표가 남아 누가 무엇을 얼마에 거래했는지 이어집니다.</span></div><div><b>가격과 생산량을 안정되게</b><span>쌓인 거래 데이터로 수급을 살피고 가격 급변을 줄입니다.</span></div><div><b>국세청 연동이 목표입니다</b><span>전자 전표를 국세청까지 이어, 정부가 생산 품목과 장려 품목을 관리할 데이터를 만듭니다.</span></div></div>
+      <a class="txl" href="/products/kchain/">K-Chain 자세히 보기</a></article>
+  </div>
+</div></section>
 
-                    <div>
-                        <div class="flex items-center justify-between mb-4 md:mb-6">
-                            <div class="cyber-badge bg-[#0ff]/10 border border-[#0ff]/50 text-[#0ff] px-3 md:px-4 py-1 text-[10px] md:text-xs cyber-font font-bold">
-                                <span class="lang-text" data-ko="개발 소프트웨어" data-en="DEVELOPMENT SOFTWARE">개발 소프트웨어</span>
-                            </div>
-                            <div class="w-2 h-2 md:w-3 md:h-3 bg-[#0ff] shadow-[0_0_10px_#0ff] animate-pulse"></div>
-                        </div>
-                        
-                        <h2 class="text-3xl md:text-5xl font-black orbitron mb-2 text-white">
-                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0ff] to-[#0088ff] text-glow-cyan text-2xl md:text-4xl block md:inline">AI Agent</span>
-                            <span class="md:hidden"> </span><br class="hidden md:block"/> DragonEyes
-                        </h2>
-                        
-                        <h3 class="text-[#0ff] text-sm md:text-lg cyber-font mb-4 md:mb-6 lang-text" 
-                            data-ko="온라인 안전 및 위협 무력화 플랫폼"
-                            data-en="Online Safety & Threat Neutralization">
-                            온라인 안전 및 위협 무력화 플랫폼
-                        </h3>
-                        
-                        <p class="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-md lang-text"
-                           data-ko="상업용 등급의 콘텐츠 모니터링 시스템. 미성년자를 표적으로 하는 유해 멀티미디어 콘텐츠를 자동으로 감지, 필터링 및 보고하여 디지털 환경을 보호합니다."
-                           data-en="Commercial grade content monitoring system. Protects digital environments by automatically detecting, filtering, and reporting harmful multimedia content targeting minors.">
-                            상업용 등급의 콘텐츠 모니터링 시스템. 미성년자를 표적으로 하는 유해 멀티미디어 콘텐츠를 자동으로 감지, 필터링 및 보고하여 디지털 환경을 보호합니다.
-                        </p>
-                    </div>
+<section class="pt" id="pt"><div class="w">
+  <div>
+    <h2 class="hd">전국의 파트너와 함께 제안합니다. <span>지역과 업종을 잘 아는 파트너가 수요 기업을 먼저 만납니다.</span></h2>
+    <div class="pts">
+      <div><b>총판</b><span>권역 단위로 파트너를 모으고 영업을 이끕니다.</span></div>
+      <div><b>파트너</b><span>담당 지역과 업종의 기업, 기관에 모니터링과 ESG 컨설팅을 제안합니다.</span></div>
+      <div><b>드래곤아이즈</b><span>제안 자료와 교육, 시연 계정, 도입 뒤 운영을 지원합니다.</span></div>
+    </div>
+    <div class="btns"><a class="pill gr lg" href="/partners.html#ask">파트너십 문의</a><a class="pill wh lg" href="/partners.html">파트너 안내 보기</a></div>
+  </div>
+  <div class="kmapw"><svg class="kmap" viewBox="0 0 340 584" role="img" aria-label="우리나라 17개 시·도 지도">
+<g class="rg">
+<path d="M183,46L188.7,45.6L194.4,43.6L199.7,40.3L204.1,35.8L207.7,30.2L208.8,27.1L209.1,23.4L208.2,18.1L208.8,16.8L215.7,12.6L222.1,24.9L224.8,33.1L232.2,47.2L238.8,63.6L241.8,67.2L242.9,70.3L262.2,97.3L273.8,110L274.6,116.8L277.5,118.4L280.8,127.9L281.9,129.7L284.3,131.6L288.1,138.9L290.3,141.7L292,146.5L296,150.9L297.3,154.5L298.4,162.3L300,166.5L304.3,172.4L304.6,173.7L302.8,178.1L304.1,190.5L304.9,194.8L307.7,203.4L307.9,207.7L307,211.6L303.6,219.4L300,218.8L297.4,219.9L291.6,217.8L292.5,215.4L291.3,207.6L293.3,202.3L292,200.9L292.3,198.5L286.2,198.1L282.5,196.3L281.1,192.2L278.4,190.9L276.7,188.3L276.3,185L276.9,182.4L279.9,180.8L282.3,181.7L284.3,180.3L283.4,177.9L280.9,176.4L278,175.7L273.6,177.4L270.5,176L267.3,175.5L265.2,175.8L263.5,174.5L261.2,176.3L258.7,177.3L258.7,173.7L255.6,172.6L254.5,170.6L252.2,170.4L249.9,171.4L248.4,173.3L249,175.8L248.2,180.4L246.1,180.2L241.6,178.8L236.1,175.9L231.8,175.2L227.6,172.3L220.4,173.4L218.1,170.3L218.3,168.9L217.4,168L209.4,169.6L207.4,167.9L208.8,165.7L211.2,164L212.1,161.9L205.9,160.7L201.3,159.1L197.7,161.4L195.7,161L191.3,163.8L188.5,164.4L187.5,163L187.5,160.8L184.4,157.5L180.1,158.9L178.5,160.8L179,165.8L176.1,168.2L174.7,167.4L172.2,167.2L169.6,167.8L170.3,162.8L161.5,164L152.7,166.4L157.2,158.2L166.1,138.4L166.7,136.1L166.2,133.8L168.8,130.1L170.5,129.4L171.4,127.6L169.2,125L162.4,123.6L153.5,118.9L151.2,118.5L149,119.2L147.1,117.7L148.2,114.3L148.5,110.1L146.3,110.8L145.3,109.6L147.8,106.8L146.7,103.1L147.2,101.7L147,98.4L151.2,95.4L152.9,94.8L153.9,93.4L154.3,89.2L152.3,86.2L149.2,85.2L148,82.2L144.2,82.2L142.1,80.7L141,78L140.6,73.1L139.3,70.2L137.6,70.8L136.2,69.8L132.7,71L129.5,70.3L126.9,68.3L126.9,66.4L128.3,63.2L127.8,62.7L126.4,62.7L123.5,65.8L121.6,66.1L120,65L119.5,63L118.9,62.6L118.1,64.3L118,67.7L117,69.3L113.9,67.9L110.1,64.5L109.1,64.6L105.3,58.4L99.5,55L104.5,50.7L109.8,47.5L115.4,45.3L133.6,44.1L141.5,46.5L148.9,44.8L164.9,43.4L167.7,46.4L168.8,46.7L174.3,45.6Z"><title>강원</title></path>
+<path d="M74.6,94.7L74.1,85.8L74.5,83.4L79.2,81.7L82.5,79.1L89.6,68.5L95.6,63.1L98.4,56.3L99.5,55L105.3,58.4L109.1,64.6L110.1,64.5L113.9,67.9L117,69.3L118,67.7L118.1,64.3L118.9,62.6L119.5,63L120,65L121.6,66.1L123.5,65.8L126.4,62.7L127.8,62.7L128.3,63.2L126.9,66.4L126.9,68.3L129.5,70.3L132.7,71L136.2,69.8L137.6,70.8L139.3,70.2L140.6,73.1L141,78L142.1,80.7L144.2,82.2L148,82.2L149.2,85.2L152.3,86.2L154.3,89.2L153.9,93.4L152.9,94.8L151.2,95.4L147,98.4L147.2,101.7L146.7,103.1L147.8,106.8L145.3,109.6L146.3,110.8L148.5,110.1L148.2,114.3L147.1,117.7L149,119.2L151.2,118.5L153.5,118.9L162.4,123.6L169.2,125L171.4,127.6L170.5,129.4L168.8,130.1L166.2,133.8L166.7,136.1L166.1,138.4L157.2,158.2L152.1,167.5L150.2,169.5L145.3,178.5L143.2,179.9L142.7,179.3L141.1,179L138.1,183.3L136,184.2L134.7,185.7L133.9,188.7L123.9,192.4L120,191.9L116.7,189.2L113.2,187.6L106.2,190.5L103,190.5L99.1,189.7L102.3,187.3L102.9,184.8L101.8,183.4L105.5,181.8L105.8,180.6L100.8,182L100,183L100.3,186.2L99.7,187L97.8,187.6L95,187.2L91.7,185.3L88.8,182.4L87.7,179.7L92.7,179.1L92.7,178.5L91.5,177.7L93.3,177.7L94.9,178.5L94.5,176.5L92.6,172.8L93.2,170.1L92.2,169.6L91.5,170.6L90.5,175.7L89.7,176.1L88.9,175.3L85.8,176.1L81.9,174.9L81.7,169.6L82.7,167.8L83.8,166.3L85.2,165.6L90.9,164.5L91.5,161.9L91,161.5L88.1,163.6L86.3,162.9L85.8,160.9L82.3,163L78.5,166.8L76.7,167.1L76.1,166.5L76.2,165.6L77.9,163L74.7,163.3L74.5,161.9L74.9,160.8L77.9,159.4L78.9,158L75.7,157.5L73.9,153.8L75,153L75.6,153.5L78.2,153L81.7,154.4L83,153.8L83,156L84.2,157.3L85,156.9L85.8,153.8L87.2,151.7L89.7,152.6L91.5,152.4L90,150.5L88.1,150.3L87.5,149.5L84.3,149.5L80.1,148.4L76.5,145.7L76.3,144.5L79,141.1L81.6,140.4L83.3,139.1L85.3,134.3L83.2,132.2L82.3,130.2L82.3,127.7L77.4,123.1L69.3,123.4L65.7,117.4L63.3,102.2L63.6,100.8L64.7,100.6L69.3,102.2L73.1,101.2L74.2,101.9L74.7,105L74.1,110.7L76.7,112.8L79.9,114.1L81.9,114.2L75.6,109.3L77.4,103.4L76.1,98.2L77.3,94.5L76.7,93.7ZM43.7,97.3L46.9,97.5L47.6,98.4L47.1,100.2L45.6,101.4L40.3,100.8L37.8,101.6L37.5,100.5L38.6,97.3L39.6,96.3L40.8,96ZM48.8,108.4L50.6,110L50.8,111L49.9,112.1L48.2,112.2L42.6,107.9L45.3,103.1L46.1,103.2L46.7,106.2ZM61.4,118.5L60.2,118.3L58.7,117L57.6,117.7L53.2,117.9L51.6,117.2L49.9,115L52.5,114.3L53.8,112.8L49.7,105L50.2,97.9L53,95.4L54.5,95L58.3,98.6L62.1,100.9L62.5,102.6L61.9,105.4L63,108.3L63,112.8L64.2,115L63.1,115.6ZM27.5,156.5L26.9,156.8L26.5,156.3L27.9,152.4L32.4,156.1L31,157.8L29.3,158.2ZM59.4,151.2L60.2,151.8L60.6,153L59.3,153.8L58.2,155.9L57.2,156.1L55.4,155.4L55.3,152.8L56,151.8L57.5,151ZM70.2,153.7L70.6,155L70.2,156L65.9,159.3L64,159.5L64.9,157.8L64.7,156.5L65.7,155.3L65.3,152.5L64.3,150.6L65.7,151.3L67.1,150.3L67.2,152Z"><title>경기</title></path>
+<path d="M143.2,179.9L145.3,178.5L150.2,169.5L151.5,168.5L152.7,166.4L161.5,164L170.3,162.8L169.6,167.8L172.2,167.2L174.7,167.4L176.1,168.2L179,165.8L178.5,160.8L180.1,158.9L184.4,157.5L187.5,160.8L187.5,163L188.5,164.4L191.3,163.8L195.7,161L197.7,161.4L201.3,159.1L205.9,160.7L212.1,161.9L211.2,164L208.8,165.7L207.4,167.9L208.3,168.9L210.2,169.6L213.5,168.4L217.4,168L218.3,168.9L218.1,170.3L220.4,173.4L227.6,172.3L231.8,175.2L236.1,175.9L239.4,177.7L237.3,179.4L236.3,179.1L235.5,179.6L230.1,184.7L228.4,185.2L226.6,187.4L224,189.2L220.3,195.6L222,197.6L220.7,201.7L213.8,204.6L210.8,203.6L209.6,201.1L205.2,197.3L203.2,199.7L202.2,203L199.8,202.8L195.9,201L193.1,203.8L191.5,203.9L190.1,203L187.5,209.1L190.3,213.5L184.4,212.5L181.3,211.2L179.5,213.8L174,217L173.4,220.2L170.3,224L167.8,224.8L168.8,227.1L172,227.7L176.1,233.6L174.6,235L173.8,237.4L172.9,245.5L174.4,248.9L173.2,251.3L171.3,252.9L171.8,257.7L175.2,257L177.2,257.6L181.2,260.3L185.4,259.3L187.3,260.7L188.2,266.1L184.5,265.6L182.4,267.3L182.7,273.2L181.3,275.3L179.3,280.5L175.2,282.2L173.1,284.3L170.7,282.5L164.9,285.5L163.6,285.1L162.8,284.1L159.1,282.9L156.4,280.6L155.2,281.5L154.4,280.8L150.1,273.9L149.4,270.4L149.5,266.9L148.7,263.8L143.7,261.4L141,262L140.9,256.2L141.9,252.2L145.4,245.6L146.7,244.5L147.1,242.8L144.8,241.9L142.4,244.4L141.4,239.8L140.3,239.3L140.5,238.1L139.3,237.8L138.3,239.2L135.7,239.8L133.2,239.1L133.5,237.3L131.4,234.4L132.3,227L126,226.6L119.9,227.8L121.3,221.7L121.1,219.9L126.8,210.1L127.5,209.3L129.1,209.2L130.5,204.2L130.3,203L129.1,201.3L129.1,199.2L128.1,198.5L126.6,195.6L124.5,193.9L123.9,192.4L133.9,188.7L134.7,185.7L136,184.2L138.1,183.3L141.1,179L142.7,179.3Z"><title>충북</title></path>
+<path d="M52.9,235.7L55.1,240.9L49.4,240.6L49.2,239L50.5,237L48.6,238.2L47.6,237.8L47.9,236.3L49.4,234.2L48.8,233.5L47.7,234.9L47.3,234L46.4,234.4L46.9,232L46.6,228.2L45.3,223L47.5,220.7L49.1,220.2L50.4,222.6L49.4,223.8L50.8,227.7L50.7,229.6L52.8,232.1L51.1,232.1L51.1,232.8L52.8,233.5ZM86.7,278.1L84.9,278.6L81.9,281.1L76.7,283L75.4,282.3L74.5,279.4L71.6,275.2L72.8,274.2L70.1,272.8L68.1,269.5L66.7,268.8L65.1,269.5L65,268.3L63.1,267.1L61.5,267.4L60.7,270L60.2,269.5L60.5,266.5L63.3,265L65.8,264.2L69.3,265.3L67.4,262.4L66.4,261.7L64.8,261.7L63.6,260.3L66.4,253.4L67.6,252.6L66.7,251.5L61.9,249.7L63.1,248.6L66.8,247.7L67.6,246.6L67,245.2L62.4,244.5L60.8,242.7L60.8,242L61.9,242L60.6,239.7L63.8,238.3L65.4,236L70.5,234.2L65.6,234.2L64.5,234.9L62.7,237.5L61.3,237.8L60.5,236.8L59.3,231.8L61.9,228.5L61.6,227.9L60,228.5L58.2,227.3L57.9,226.4L58.2,224.6L57.2,221.6L60,220.8L61.7,220.8L62.4,218.5L59.4,216L61.4,213.9L60.6,212.5L58.6,212.1L58.2,210.4L58.8,209.1L60.8,208.8L59,206L57.1,207.9L55.8,208.4L55.6,209.2L56.2,210.8L55.7,214.5L56.1,217.2L54.4,220.5L52.9,219.3L51.3,219.2L49.7,218.2L50.6,210.6L49.6,210.1L49.9,207.5L49,206.5L47.7,206.7L46.1,210.9L44.2,210.9L46.5,214.9L47.1,216.6L46.1,217.4L46.3,218.2L47.7,220.1L45.3,221L43.7,222.9L43.1,220.1L44.3,217.6L41.8,213.6L42.6,211.6L41.9,208.8L40.4,209.7L38.2,212.4L33.9,213.6L32.9,213L32.2,210.6L32.6,210.2L36,210.2L36.9,209.7L36.9,208.1L36,206.5L32.3,204.6L31.2,209.6L30.2,210.5L29.9,209.6L29.8,204.5L32.2,201.1L32.9,198.9L34.6,202.5L35,202.1L36.9,202.5L35.1,199.7L37.5,200.4L38.5,200.1L39.1,198.9L35.7,198.2L35.5,196.9L36.9,194.7L35,193.1L35.1,191.7L38.6,189.8L38.3,193L41.5,193.2L42,192.9L42.6,191.9L42.9,184L44.8,183.4L44.6,187L46,192L44.2,194.7L44.8,197.6L42.6,199.3L42.9,201.1L43.4,201.7L45.4,200.1L46.4,200.1L48.8,201.7L46.5,195.7L47.4,194.7L49.5,196.9L50.3,195.4L52.8,194.7L52.8,194L50.5,193.3L50.5,192.6L52.5,192.2L53.7,190.3L54,188L53.3,186.2L50.4,186L48.6,184.6L48.3,183.6L48.7,183.3L49.9,184.1L50.4,182.5L49.9,181.6L47.1,181.3L48.5,180L49.4,179.8L51.7,181L51.6,179.1L54.7,179.1L56.2,179.6L56.8,181L55.1,183.9L55.6,185.5L57.3,184.3L58.1,184.3L58.9,186.6L59,187.3L57.9,189.1L57.9,193.7L58.2,195L59.4,196.3L62.3,185.3L64.8,187.6L66.4,190.4L67.6,190.5L65.6,185.9L60.2,180.3L60.5,179.1L61.2,179.3L64.9,182.7L66.7,182.3L66.8,181.6L63.5,179.9L61.7,178.3L60.8,174.3L62.3,174.2L63.6,174.9L71.2,180.4L72,181.8L70.8,184.1L71.8,186.4L71.6,189.1L72.9,187.7L73.1,183.4L74.4,181.1L75.8,180.5L78.5,180.7L82.1,181.8L85.3,184.5L85.5,186.7L84.2,191.2L86.7,188.5L87.6,188.4L88.2,189.2L88.7,193.7L88.1,196.5L89.7,201.8L89.5,202.7L88.1,203.1L88.7,204.6L89.9,205.3L91.6,200.1L90.9,197.6L94.4,198.3L91.5,195.1L90.7,193.4L97.5,190.9L99.1,189.7L103,190.5L106.2,190.5L113.2,187.6L116.7,189.2L120,191.9L123.9,192.4L124.5,193.9L126.6,195.6L128.1,198.5L129.1,199.2L129.1,201.3L130.3,203L130.5,204.2L129.5,208.4L129.1,209.2L127.5,209.3L126.8,210.1L122.8,216.4L110.9,211.7L109,217.1L109.3,232.7L108,233.9L107.2,236L114.8,237.5L120.5,236L126.4,245.9L126.9,253.3L128.6,258.9L132.7,257.9L139.7,253L142.4,244.4L144.8,241.9L147.1,242.8L146.7,244.5L145.4,245.6L141.9,252.2L140.8,259L141,262L143.7,261.4L148.7,263.8L149.5,266.9L149.4,270.4L150.1,273.9L153.7,279.9L149.7,283.7L143,284.9L138.2,284.3L137.9,283.5L138.5,282.3L138,281.2L134.1,279.6L130.4,272.8L127.7,270.5L125.2,273.6L111.8,277.2L110,274.4L110.7,269.9L107.7,269.3L99,272L90.4,273.5Z"><title>충남</title></path>
+<path d="M303.6,219.4L305.7,232.1L305.2,240.9L304.6,242.8L301.1,247.7L300.3,262.2L300.6,263.8L302.1,265.7L303.2,271.9L304.3,272.9L303.3,275.4L300.2,277.3L300.2,278.7L304.5,283.4L306.2,283.6L308.3,282L314.6,274.5L316,275.5L317.3,281.2L313,289.2L311.9,299L309.8,305.1L309.9,308.9L307.7,315.6L305.3,320.4L306.7,323L300,321.4L292.3,322.8L290.9,322.5L289.9,321.7L289.6,318.8L288.8,317.6L283.1,315.7L276.7,317.4L273.9,319.6L275.2,322.3L274.6,323.3L273.4,323.4L269.2,326.3L266.9,327L261.2,325.1L258.2,326.3L256.1,328.6L253.7,329.2L251,331.3L247.9,331.3L242.6,329L236.5,329.9L233.9,328.3L231.8,325.7L231.1,320L229.2,321.5L227.1,324.4L224.9,324L220.4,326.3L218.1,325.8L213.7,323.1L203.6,322.8L202.3,318.1L203.3,315.8L203.4,313.3L201,311.2L200.2,309.4L198.4,308.1L195.7,304.2L193.6,303.5L188.8,303.3L186.4,301.5L183.2,301L182.5,300.7L182.1,299.1L178.9,296.9L178.2,294.6L178.6,288L175.2,282.2L179.3,280.5L180.6,278L181.3,275.3L182.7,273.2L182.4,267.3L184.5,265.6L188.2,266.1L187.3,260.7L185.4,259.3L181.2,260.3L177.2,257.6L175.2,257L171.8,257.7L171.3,252.9L173.2,251.3L174.4,248.9L172.9,245.5L173.8,237.4L174.6,235L176.1,233.6L172,227.7L168.8,227.1L167.8,224.8L170.3,224L173.4,220.2L174,217L179.5,213.8L181.3,211.2L184.4,212.5L190.3,213.5L187.5,209.1L190.1,203L191.5,203.9L193.1,203.8L195.9,201L199.8,202.8L202.2,203L203.2,199.7L205.2,197.3L209.6,201.1L210.8,203.6L213.8,204.6L220.7,201.7L222,197.6L220.3,195.6L224,189.2L226.6,187.4L227.3,186.1L230.1,184.7L235.5,179.6L236.3,179.1L237.3,179.4L239.4,177.7L243.6,179.6L248.2,180.4L249,175.8L248.4,173.3L249.9,171.4L252.2,170.4L254.5,170.6L255.6,172.6L258.7,173.7L258.7,177.3L261.2,176.3L263.5,174.5L265.2,175.8L267.3,175.5L270.5,176L273.6,177.4L278,175.7L280.9,176.4L283.4,177.9L284.3,180.3L282.3,181.7L279.9,180.8L276.9,182.4L276.3,185L276.7,188.3L278.4,190.9L281.1,192.2L282.5,196.3L286.2,198.1L292.3,198.5L292,200.9L293.3,202.3L291.3,207.6L292.5,215.4L291.6,217.8L297.4,219.9L300,218.8Z"><title>경북</title></path>
+<path d="M55.5,347.8L53.9,345.4L54.5,342.9L58.2,334.6L60.1,331.8L62.8,330.9L68.5,330.1L70.9,327.4L72.6,327L75.6,330.5L76.7,330.9L74.9,325.3L73.6,324.6L61.8,326.5L57.7,323.9L58,320.1L60,319.1L63.2,315.6L68.8,312.4L71.1,309.2L71.5,306.1L74.2,304.3L80.1,304.3L81.9,305.8L83.3,306.1L84.2,307.6L84.9,304.4L77.4,299.4L77.6,298.6L79.8,296.9L85.4,297.1L86.2,296.7L87.3,294.5L88.8,293.9L86.5,292L80.1,294.7L70,294.3L69.8,290L66.5,288.5L62.9,289.1L62.5,286L78.3,284.4L79.6,283.6L81,284L85.8,280.8L91.4,278.1L91.5,276.6L86.7,278.1L90.4,273.5L99,272L107.7,269.3L110.7,269.9L110,274.4L111.8,277.2L125.2,273.6L127.7,270.5L130.4,272.8L134.1,279.6L138,281.2L138.5,282.3L137.9,283.5L138.2,284.3L143,284.9L149.7,283.7L153.7,279.9L155.2,281.5L156.4,280.6L159.1,282.9L162.8,284.1L163.6,285.1L164.9,285.5L170.7,282.5L173.1,284.3L175.2,282.2L178.6,288L178.2,294.6L175.2,297.9L174.4,300L170.3,302.2L166.3,303.3L164.7,306.7L161,310.3L160.1,313L159.8,316.1L157.5,320.9L155.8,327.2L154.7,329.6L154.6,332.2L156.7,333.1L158.1,337.9L157.9,340.6L158.8,342.5L160,343.3L159.5,346.2L156,350.4L155.3,355.7L153.6,357.5L148.9,353.6L143.5,351.6L140.5,353.3L138.1,356L126.7,356.7L124,354.9L118.3,355.7L115.9,357.1L112.8,356.7L110.8,354.5L110.9,351.1L109.2,349.2L108.7,347.2L109.5,344.3L107.8,341.7L105.3,341.8L103.9,343.7L103.2,346.5L100.6,346.5L96.7,341.2L92.7,338.5L91.2,338.4L89.8,340L87,339.7L84.9,341.6L85,344.4L83.2,346.4L83.4,348.5L81.6,351L76.5,353.6L68.6,355.6L66.5,354.9L67.7,345.6L65.3,344.9Z"><title>전북</title></path>
+<path d="M265.4,372.2L265,371.8L261.7,377.5L260.6,377.6L260.6,373.5L260,373.5L258.7,377.6L251.2,377.4L250.3,374.5L249.6,377.4L248.7,377.8L246.8,376.9L245.9,375.2L244.9,375L243.6,376L243.3,371.2L242,372.4L241.9,374L238.4,370.5L236.8,371.2L237.1,369.7L236.4,367.7L236.8,366.9L235.4,363.9L233.4,366.4L233.4,367.5L235.4,373.5L237.5,376.6L237.3,378.9L239.6,379.6L238.1,380.3L235.6,380.1L235,378.2L233.6,376.9L227.9,375.2L224.4,376.1L225.4,378.2L217.7,380.9L216.3,385.3L224.6,380.8L226,380.7L226.9,385L226.2,386.4L225.2,387L221.9,387.2L220.9,386.7L220.3,387.7L222.1,390.1L221.4,397.2L222.1,398L222.9,397.7L223.7,395.9L224.8,397.2L221.6,402.1L219.7,402.7L217.2,402.5L217.3,400.9L219.5,400.8L220,400.1L214.8,399.5L213.7,399.1L212.5,397.4L212.4,396.5L215.1,395.2L213.2,391.4L211.9,392.7L210.5,395.4L208.6,395.5L206.8,393.1L204,392.3L203.2,392.9L202.7,394.1L202.6,397.2L197,397.1L195.5,396.2L195.2,393.8L190,393L189.6,392.2L189.9,382.3L191.2,377.5L187.5,382.3L185.5,382.4L187,386.1L186,386.8L183.7,386.7L181.6,388.1L180.2,384.6L179.2,383.9L179,387.2L178.1,389.9L176.3,391.4L174.1,391.6L172.5,391.1L171.3,391.6L169.2,390.4L169,388L167.9,385.2L162.7,379.5L161.1,375.4L157.2,371.9L156,369.9L155.7,364.4L154.9,361.7L153.1,359.7L153.6,357.5L155.3,355.7L156,350.4L159.5,346.2L160,343.3L158.8,342.5L157.9,340.6L158.1,337.9L156.7,333.1L154.6,332.2L154.7,329.6L155.8,327.2L157.5,320.9L159.8,316.1L160.1,313L161,310.3L164.7,306.7L166.3,303.3L170.3,302.2L174.4,300L175.2,297.9L178.2,294.6L178.9,296.9L182.1,299.1L182.5,300.7L186.4,301.5L188.8,303.3L193.6,303.5L195.7,304.2L197.3,305.9L198.4,308.1L200.2,309.4L201,311.2L203.4,313.3L203.3,315.8L202.3,318.1L203.6,322.8L213.7,323.1L218.1,325.8L220.4,326.3L224.9,324L227.1,324.4L229.2,321.5L231.1,320L231.8,325.7L233.9,328.3L236.5,329.9L242.6,329L247.9,331.3L251,331.3L253.7,329.2L256.1,328.6L258.2,326.3L261.2,325.1L266.9,327L269.2,326.3L269.6,330.4L267.5,334.6L268.7,337.1L273.9,337.9L276,339.6L279.6,343.7L285.8,347.6L286.3,350.5L288.2,352.3L290.9,353.4L290.3,356.7L289.3,358.5L289.8,360.5L285.1,369.1L279.8,363.5L278.3,361.4L277.9,359.1L276.2,358.1L274.1,358L272.2,358.8L269.4,361.4L268.6,367.5ZM191.2,405L191.6,406.2L190.7,409.6L190.8,413L189.7,413.9L190.4,416L190,417L188.8,417.3L186.2,415.9L183.3,416.9L181.6,410.7L180.2,409.9L179.1,410.7L177.6,415.5L176.4,415.5L174.4,414.6L173.9,413.7L173.6,410.7L171.3,403.1L171.2,399.4L172.2,397.6L173.9,396.7L174.8,393.7L177.3,392.1L178.5,392.5L180.3,394.8L179.4,397.5L177.5,399.4L178.7,402.9L181.2,404L182.2,405.8L187.8,404.3ZM247.6,399.4L247.1,402L246.4,402.7L245.3,402.2L247,407.5L244.9,407.3L242.4,405.7L241.9,407.9L240,411L243.1,413.1L241.8,414.3L233.9,416.3L236.8,414.2L235.6,413.6L235.1,412.7L235.6,410L233.1,411.3L232.3,410.8L232,408.4L234.6,407.5L235.6,402.9L234.5,402.2L233.6,403.3L229.3,405.7L226.2,401.4L226,399.4L226.5,398.3L228.9,396.3L233.1,395.2L237.5,397.1L239,397.2L239,396.6L237.5,395.5L236.6,394L236.1,390.6L237.2,390.7L243.1,387.4L242.1,385.5L242.5,383.6L243.8,382.6L245.3,383.1L245.6,384L245.2,389.4L246.4,392.6L244.8,398.7L247.3,397.5ZM191.4,401.9L192.2,402.9L191.4,403.1L187.6,402.1L184.3,402.6L183.1,401.9L182.4,400.4L185.6,394.9L186.9,394.5L187.3,395.7L186.5,399.4L186.9,399.7L188.4,397L189.2,396.9L190.3,398.3ZM255.4,383.7L255.1,385.8L254.1,386.7L252.6,383.3L252.2,380.1L253.1,379.6L254.9,379.8L255.5,381.1ZM209.9,423.1L210,423.9L208.8,425.1L206.8,425.1L205,426.1L205.2,424.5L204.1,423.8L204.4,422.2L205.3,421.8L207.9,423.2L207.9,423.8ZM217.5,404.5L221,403.7L221.8,404.5L221.9,407.2L221.5,407.8L220.3,407.7L221.7,408.6L220.6,410.3L219.2,410.4L218.3,408.8L217.6,408.7L217.5,407.4L216,406.9L217,405.5L216.2,404.8L214.7,404.3L213.2,404.6L213,403.9L214.6,402.9Z"><title>경남</title></path>
+<path d="M169.2,390.4L164.1,390.1L163,387.7L162.1,387L162.2,389.5L161.2,392.1L157.3,395.5L155.6,396.3L154.3,395.2L152.7,392L151.4,391.5L150.5,392.8L150.2,396.6L151,398.4L153.7,402.8L156,404.9L156.8,405.3L160.5,402.2L165.2,402.3L166.7,401.5L164.6,413L163.9,414.2L161,415.2L156.8,413.6L155.3,417L154.2,417L155.3,419.8L155.9,424.4L155.5,425.3L153.3,423.4L151.3,423.1L149.8,422.3L148.9,420.7L148.5,418.4L150.9,412.1L148.5,406.5L146.8,405.7L147.1,404.2L145.9,401.5L146.2,398.3L145.6,397.3L144.7,397.8L142.5,402.5L139.2,403.5L132.6,404.1L133.7,405L137.6,406.5L137.6,407.1L132.3,409.3L132,410.7L132.7,411.3L134.3,410.6L135.1,411L135.7,412L134.9,412.7L136,416.8L141,420.7L142.8,423.4L139.9,423.4L143.4,424.8L144.1,428L142.5,429.6L139.9,429.7L134.9,426.9L131.3,428.6L130.8,429.4L132,431.9L133.9,432.6L137.1,431.8L138.8,433.3L134.8,437L133.4,439L131.9,438.3L129.5,440.1L129.8,441.9L130.8,443.1L128.5,443.1L125.1,438.5L124,436.1L120.8,432.6L116.6,434.6L117.2,436.1L113.4,434.7L112.6,433.3L112.5,431.7L113,430.9L115.5,429.2L118.2,424.7L120,423.4L119.5,426.7L118.3,429.7L122.8,428.8L124,427.1L124,424.1L122.3,421.4L122.3,419.8L125.1,416.3L126.5,417.4L126.2,419.2L126.7,420.5L128.4,421.8L129.7,421.3L132,417L129.8,412.6L126.4,414.6L124.9,413.4L122.9,410L120,416.3L118.9,417.7L117.7,418.2L114.6,417.7L113.6,418.1L110.5,421.5L103.1,425.9L102.9,429.1L101.2,431.9L101.8,433.3L97.2,437.9L97.3,442.1L96.6,442.8L94.4,441.7L93.6,442.6L93.3,444.7L93.8,445.9L90.4,443.9L86.5,442.5L85.8,440.5L86.2,430.4L85.7,429L84.7,428.3L83.8,428.5L81.9,431.5L82.8,435L80.3,435.9L80.6,437.2L82.4,439.6L78.1,442.6L79.6,443.3L79.3,444.6L77.6,443.9L76.5,444L75.9,446.3L71.8,448.2L69.5,455.8L69.3,458L67.3,457.6L63.4,458.9L62.5,458.6L63,453.8L61.2,452.9L59,453L59.8,449.8L60.8,449.6L62.2,446.3L61.4,444.9L58.7,444.3L59.4,440.5L59.2,439.8L57.9,440.3L58.2,437.8L59.9,436.6L64.2,436.1L63.3,434.7L61.9,434L64,431.9L64,431L63,430.4L61.3,431.9L59,431.2L57.9,433.3L53.8,433.3L51.6,434L51.5,432.3L50.8,431.4L48.8,430.4L47.9,428.7L47.4,429.8L46.2,430.3L43.7,428.3L43.4,427.2L44.2,426.2L45.4,426.7L46,426.2L45.6,425.2L41.7,422.8L41.5,419.8L43.1,414.2L43.3,411.7L44,411.3L45.7,411.9L48.8,417L48,418.1L47.9,420.2L49.9,426.2L50.9,426.9L55.1,427.6L56.8,428.8L57.8,428.7L58.4,426.9L55.3,426.5L53.4,424.1L53.7,421.7L52.6,421.9L52.1,423.4L51.3,423.5L50.5,419L51.1,417.5L50.6,415.7L52.9,415.5L56.4,416.2L56.8,417.1L56.8,419.8L63.7,424.8L64,424.3L62.3,422L63.3,421.7L69.3,424.5L71,424.1L69.2,423.8L65.3,420.6L65.9,419.8L64.1,418.5L61.4,414.9L57.8,413.8L55.4,414L53.7,412.8L51.6,413.4L49.7,412.8L49.4,411.8L50.6,410.3L51.8,409.8L54.2,410.2L57.4,408.7L61.2,411.6L62.5,411.3L63.6,412.1L63.4,408.3L64.4,407L66.4,406.5L72.2,407.8L71.6,406.5L74.5,405.7L73.2,404.3L71.3,403.9L67,404.3L67,400.9L68.1,399L68.1,398L67.5,396.5L66.3,396.1L65.1,396.7L64.2,398L64.8,401.5L61.8,408.4L60.2,408.5L59.6,407.9L60.8,405.7L59.6,405.1L57.1,406.5L54.9,406L54.1,406.3L54,407.4L51.1,408L50.2,407.5L49.9,406.4L52.8,402.7L53.3,401.3L53.1,398.9L54.5,397.2L52.5,394.7L52.2,390.9L55.4,387.9L52.4,387.5L50,389.2L50.5,392.3L49.4,393.4L47.8,393.5L45.4,392.3L46.5,391.6L44.2,388.8L45.2,388.3L48.2,388.8L47.9,386.6L50.3,384.2L49.6,382.1L45.8,377.4L44.2,376.8L44.9,379.1L44.3,380.5L43.1,380.5L41.9,378.9L42.7,377.8L40.6,374.9L40.3,373.2L41.5,371.8L43.2,371.6L44.7,372.4L45.4,374L46.4,373.3L47.7,369.8L48.4,371.9L47.8,376L48.8,376L49.5,378.3L53.3,379.6L53,381.9L54.5,383.9L56.6,379.1L56.8,375.6L53.6,373.6L52.7,371.3L50,368.1L49.4,366.6L50.5,364.2L49.2,362.7L49.4,361.3L44.8,361.9L45.8,360.8L50.5,359.9L48.8,359.2L50.8,356.7L50.8,352.3L53.3,347.9L55.1,350L57.3,350.4L55.5,347.8L65.3,344.9L67.7,345.6L66.5,354.9L68.6,355.6L76.5,353.6L81.6,351L83.4,348.5L83.2,346.4L85,344.4L84.9,341.6L87,339.7L89.8,340L91.2,338.4L94.2,339.1L96.7,341.2L100.6,346.5L103.2,346.5L103.9,343.7L105.3,341.8L107.8,341.7L109.5,344.3L108.7,347.2L109.2,349.2L110.9,351.1L110.8,354.5L112.8,356.7L115.9,357.1L118.3,355.7L124,354.9L126.7,356.7L138.1,356L140.5,353.3L143.5,351.6L148.9,353.6L153.6,357.5L153.1,359.7L154.9,361.7L155.7,364.4L156,369.9L157.2,371.9L161.1,375.4L162.7,379.5L167.9,385.2L169,388ZM116.7,439.1L119.3,438.8L121.7,439.5L122.6,441.2L122.4,443.1L121.3,444.6L116.3,445.9L115,445.7L112,443.9L112.6,442.1L111.5,441.1L113.9,439.6ZM50.7,437.6L50.2,442.1L47.9,446.8L47.1,447.4L44.9,445.3L44.5,447.6L36.6,452L31.2,452.4L31,451.5L32.3,449.6L31.9,448.9L29.5,447.4L29.5,449.6L27.7,447.5L28.8,444L31.1,441.2L33.5,441.1L34.7,438L37.8,436.1L38,434.6L39,435.8L40.3,436L41.5,435.2L42,433.6L41.3,432.3L39.2,430.6L39.7,429.7L41.1,429.6L42.5,430.4L44.5,431.9L45.9,434L48.2,432.6ZM167.3,418.4L168.1,418.7L168.9,419.9L170.3,425.5L169.4,428.4L168.6,429.2L167.7,429.3L163.8,425.7L163.4,424.6L163.9,422.7L166.1,420.3L166.8,417.7L165.5,416.4L165.7,415.5L167.6,415L168.5,415.4L168.3,417.5ZM18.2,415.5L19.6,417.6L17.8,420.9L15.8,421.3L14.6,420.3L12.9,419.8L12.2,418.1L12.7,417.3L15.2,416.3L17.2,413.9ZM19.8,408.5L19.8,410.7L18,410L17.3,411L15.1,410.7L13.3,414.5L11.4,414.9L10.7,414.2L10.1,411.7L10.3,410.4L11.9,408.9L12.9,408.5L14.1,409L18.8,407.5ZM23.8,394.8L24.2,393.5L25,393.3L26.6,395.1L26.8,396.6L25.9,399.2L23.7,400.5L21.8,399.4L18,400.1L18,399.4L21.5,395.2L23.5,395.5ZM28.3,380.7L24.9,380.3L23.8,379.6L24.9,375.4L27.4,374.3L28.4,372.2L29.9,371.2L31.6,370.8L32.9,371.2L29.8,373.5L30.1,375.6L31.2,377.5L29.4,378.8ZM146.5,442.5L146.9,444.2L143.4,446.3L142.9,445.1L141.1,443.7L141.3,443.3L139.9,442.3L140,440.5L140.4,440.2L142.8,441.4L144.7,440.5ZM167.4,436.7L168.3,437.6L168.1,438.3L167,438.6L163.9,437.2L161.1,434L161.5,433.1L164.4,432.2L165.5,433L166.8,435.5L166.7,436.6ZM27.5,427.5L27.8,428.2L27.4,431.4L23.9,434.1L22.1,434L21.8,433.4L23.7,432.4L21.8,431.6L22.2,431.1L24.6,430.9L25.9,429.1L24.1,425L24.8,424.5L27.4,426.6ZM22.3,430.3L21.5,430.7L20.9,430.1L20.5,426.5L20.8,424.5L21.5,423.6L24.2,428.8L23.9,430ZM33.6,413.5L33.9,415.5L33.5,416.5L32.4,416.6L30.7,414.4L28.4,415L24.9,409.7L29,409.6L31,410.9L32.8,411.2L33.6,412.3ZM33.2,407.3L32.6,408.3L32.8,409.7L31.3,410.5L26.8,407.8L31.6,405.7ZM25.8,404.2L24.5,402.2L24.7,401.3L26.9,400.6L28.5,401L28.6,399.2L29.4,398.4L31.4,398.6L31.9,399.9L30.8,400.6L31,403.2L29,404.1L28.8,406.2L27.2,406.7L27,405.7ZM68.9,471.6L70.4,472.8L70.2,473.2L67.5,472.7L63.8,475.9L62.2,475.9L61.3,474.6L61.2,473.1L62,471.6L63.4,470.5L64.7,470.5L66.4,471.6ZM75,473.2L75.6,473.9L75,474.2L74.5,476.7L73.6,476.9L72.2,475.8L72.8,470.7L72.1,469.7L72.8,468.6L74.9,469.4L75.1,470.4L74.2,471.9ZM94.7,468.6L96,469.9L95.1,472.7L92.9,473.4L91.2,472.2L90.1,472.6L89.7,471L91.3,467.6L92.5,467L93.9,467.4ZM70,466.5L70.4,467.9L69.6,469.6L67.7,469.8L68.1,470.5L67.7,470.9L64.9,469.3L65.4,466.4L65.9,466.1L65.7,464.8ZM26.5,457.2L26.6,459.1L24.9,460.2L24.2,459.5L23.3,460.1L21.5,459.4L21,458.5L21.3,456.9L21.9,456.5ZM90.1,457.2L89,457.7L88,455.7L84.7,455.9L82.1,454.3L84.5,453.6L85.9,454.1L88.8,452.5L92.7,453.4L93.4,453.8L92.6,456.2L92,456.8ZM109.9,453.4L110.3,454.2L107.7,454L108.4,454.5L105.5,456.7L105.4,455.8L106.4,454.8L106.1,454.4L104.2,454L104.3,453.1L103.7,452.7L101.6,452.3L102.9,451.6L104.4,449.7L106.1,452.1L108.7,451.9ZM82.7,457.1L83,459.2L80.8,458.2L80,459.1L76.4,457.9L76.4,457.3L77.2,456.7L77,455.9L75.4,455.9L73.3,455L72.8,454.2L72.4,451.8L73.5,448.2L76.3,447.5L78.2,448.5L79.2,449.7L81.1,455.6ZM82.5,449.5L81.8,449.1L84.2,445L85.8,444.1L88.6,443.8L89.1,445.1L88.7,445.8L90.1,447L90.7,448.5L87.7,448.2L85.1,449.9L83.6,452.4ZM47.5,399.9L49,400.5L49.2,402.7L47.6,404.2L46.7,403.9L47.3,402.3L44.6,400.8L39.8,401.9L38.3,400.9L38.8,400.4L41.8,399.7L42.4,398.6L43.5,398.2L43.9,396.8L43,394.9L43.9,394.4L46.8,395.6L47.8,396.6L47.7,397.2L45.6,398.7L45.8,399.8ZM38.6,381.1L38.8,380.6L33.7,378.9L32.3,376.2L32.9,375.4L33.9,375.1L35.7,375.9L37.2,375.3L37.9,376L38.8,375.8L39,376.5L37.6,377.1L37.3,378.1L38.2,379L39.9,379.4L41.2,382.4L40.5,383.7L39.3,383.1Z"><title>전남</title></path>
+<path d="M97.8,542.7L98.4,544.1L96.7,545.5L97.2,547.6L94.6,551.2L91.8,553.5L89,560L86.2,560.7L84,560.5L80.8,563.1L72.4,564.7L69.6,567.2L66.2,568L62.5,567.6L58.3,568.4L54.8,567.3L46.9,567.4L44.4,568.6L42.9,571.3L41.6,571.6L40.3,570.9L38.4,567.8L35.8,566.9L33.4,564.2L32.5,561L34,556.8L36.3,553.3L39.2,551.5L41.7,547.1L43.9,546.5L45,544.1L57.3,540.2L59.5,538.3L67.6,537.4L73.1,534.9L74.4,535.3L85,533.9L87.6,534.3L89.8,536.8L93.8,538.5L95,539.8L96.7,544.1Z"><title>제주</title></path>
+<path d="M79,141.1L78.8,140.4L74.4,139.9L72.4,142.4L70.3,140.8L72.2,137.3L71.5,136.2L68.7,134.7L68.6,131.3L69.4,129.9L72.5,128.9L72.7,128L71.6,127.7L71.3,128.6L69.6,128.8L68.9,125.9L69.3,123.4L77.4,123.1L82.3,127.7L82.3,130.2L83.2,132.2L85.3,134.3L83.3,139.1L81.6,140.4ZM66,127L67.6,129.4L66.2,130.5L64.1,130.8L61.3,132L59.6,133.9L56,136.6L54.1,136.4L53.8,135.2L53.1,134.8L52.5,135.2L52.4,134.1L51,134.9L49.5,134.4L50,133.9L48.7,131.9L49,131.2L50.2,131.4L54,128.8L58.5,128.5L60.2,127.6L60.8,125.3L61.9,124.9L62.9,125.9Z"><title>인천</title></path>
+<path d="M106.8,109.6L109.8,109.8L111.2,112.2L112.6,117.8L112.7,120.3L111.9,123.2L117.8,122.5L118.5,124L118.2,125.5L115.8,126.9L115.8,128.8L116.5,129.5L114.3,132.8L112.1,134.1L107.3,135.8L106.4,133.7L100.8,135.6L95.7,135.7L93.2,132.6L89.2,130.8L88.7,127.8L85.1,123.1L86.4,120.5L88.7,120.6L91.4,122.2L95.1,120.5L95.7,117.1L99.4,116.8L104.2,110.2Z"><title>서울</title></path>
+<path d="M110.9,211.7L122.8,216.4L121.1,219.9L121.3,221.7L119.9,227.8L126,226.6L132.3,227L131.6,233.6L129.7,233.4L114.8,237.5L107.2,236L108,233.9L109.3,232.7L109,217.1Z"><title>세종</title></path>
+<path d="M128.6,258.9L126.9,253.3L126.4,245.9L120.5,236L129.7,233.4L131.6,233.6L131.7,235.1L133,236.1L133.5,237.3L133.2,239.1L135.7,239.8L138.3,239.2L139.3,237.8L140.5,238.1L140.3,239.3L141.4,239.8L142.4,244.4L139.7,253L132.7,257.9Z"><title>대전</title></path>
+<path d="M243,282L246.3,284.4L247.4,286.3L247,290.4L248.5,292.2L248.7,295.5L248.3,297.2L247,298.5L245.6,298.4L244.5,303.6L242.6,304.8L235.1,303.2L232.1,306.8L228.9,304.3L226.7,301.2L225.4,300.7L224.9,298.8L226,297.2L228.6,296.9L229,296L229.1,294.9L227.6,294.5L229.9,290.9L229.4,286.2L233.3,283Z"><title>대구</title></path>
+<path d="M306.7,323L307.3,324.2L306.3,333.1L304.1,336.6L302.8,337.3L301.8,333.1L300.7,331.4L299.6,331.1L298.9,333.1L300,333.3L300.7,334.2L301.1,336.9L300.7,338.3L298.2,339.4L298.8,344L297.3,346.6L298.6,348.1L298.5,349.5L295.1,351.1L292.8,353.4L290.9,353.4L288.2,352.3L286.3,350.5L285.8,347.6L279.6,343.7L276,339.6L273.9,337.9L268.7,337.1L267.5,334.6L269.6,330.4L269.2,326.3L273.4,323.4L274.6,323.3L275.2,322.3L273.9,319.6L276.7,317.4L280.2,316.1L283.1,315.7L288.8,317.6L289.6,318.8L289.9,321.7L292.3,322.8L300,321.4Z"><title>울산</title></path>
+<path d="M285.1,369.1L284.7,369.9L278.5,370.5L279.2,374.2L278.8,375.6L276.9,376.4L273.8,373.5L271.6,375.9L270.3,379.8L269.6,380.3L268.3,378.2L268.5,381.2L267.9,381.2L267.3,380.4L265.6,381.5L265.1,380.8L264.4,378.4L265.4,372.2L268.6,367.5L269.4,361.4L272.2,358.8L274.1,358L276.2,358.1L277.9,359.1L278.3,361.4L279.8,363.5Z"><title>부산</title></path>
+<path d="M96.8,359.7L101.1,361.4L102.8,366.1L99.5,370.5L94.4,369.7L89.8,366.9L87.6,361.8L89.3,360.1L92.3,360.9Z"><title>광주</title></path>
+</g>
+<g class="isl"><rect x="264" y="8" width="72" height="40" rx="7"/><circle cx="286" cy="23" r="3.4"/><circle cx="316" cy="25" r="1.7"/><text x="286" y="40">울릉도</text><text x="316" y="40">독도</text></g>
+<g class="ld"><path d="M76.3,132.3L57.7,142.9"/><circle cx="76.3" cy="132.3" r="1.8"/></g>
+<g class="lb"><text x="213.9" y="115.9">강원</text><text x="139.7" y="160.9">경기</text><text x="171.5" y="208.8">충북</text><text x="75.5" y="233.6">충남</text><text x="247.8" y="254.9">경북</text><text x="115.9" y="319">전북</text><text x="203.6" y="353">경남</text><text x="104.1" y="404.8">전남</text><text x="65.4" y="556.8">제주</text><text x="46.3" y="153.8">인천</text><text x="102.9" y="128">서울</text><text x="117.5" y="226">세종</text><text x="134.2" y="253">대전</text><text x="237.6" y="298.4">대구</text><text x="287.6" y="337.3">울산</text><text x="270.4" y="374.6">부산</text><text x="95.6" y="368.3">광주</text></g>
+</svg><p>17개 시·도 어디서든 함께할 파트너를 찾습니다.</p></div>
+</div></section>
 
-                    <div class="mt-6 md:mt-8 relative z-10 flex items-center justify-between border-t border-[#0ff]/20 pt-4 md:pt-6">
-                        <div class="flex gap-2 md:gap-3">
-                            <span class="text-[10px] md:text-xs text-[#0ff] cyber-font border border-[#0ff]/30 bg-[#0ff]/5 px-2 py-1">v.3.2.0</span>
-                            <span class="text-[10px] md:text-xs text-[#0ff] cyber-font border border-[#0ff]/30 bg-[#0ff]/5 px-2 py-1">DEV_READY</span>
-                        </div>
-                        <span class="text-[#0ff] text-sm md:text-base cyber-font font-bold flex items-center gap-2 md:group-hover:translate-x-2 transition-transform">
-                            <span class="lang-text" data-ko="상세 정보" data-en="DETAILS">상세 정보</span> &rarr;
-                        </span>
-                    </div>
-                </div>
-            </a>
+<section class="act" id="act"><div class="w">
+  <div class="hdr"><h2 class="hd">최근 활동. <span>협약과 행사, 보도 소식을 전합니다.</span></h2><a class="txl" href="/activities.html">회사 활동 보기</a></div>
+  <div class="rows" id="recent"></div>
+</div></section>
 
-            <!-- PRODUCT 2: K-Chain -->
-            <a href="/products/kchain/" class="software-card theme-kchain flex-col md:flex-row-reverse group min-h-[300px] md:min-h-[400px]">
-                
-                <div class="w-full md:w-1/2 min-h-[200px] md:min-h-[250px] image-placeholder border-b md:border-b-0 md:border-l border-[#ff5500]/30">
-                    <img src="/assets/img/kchain_card.webp" alt="K-Chain Architecture" class="absolute w-full h-full object-cover opacity-80 md:opacity-60 group-hover:opacity-100 transition-opacity duration-500">
-                    <span class="text-[#ff5500]/30 cyber-font text-xs md:text-sm z-10">[ IMAGE_MODULE_RIGHT ]</span>
-                </div>
-
-                <div class="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-between relative z-10">
-                    <div class="absolute top-4 right-4 w-6 h-6 md:w-10 md:h-10 border-t-2 border-r-2 border-[#ff5500] opacity-50 group-hover:opacity-100 transition-opacity"></div>
-                    <div class="absolute bottom-4 left-4 w-6 h-6 md:w-10 md:h-10 border-b-2 border-l-2 border-[#ff5500] opacity-50 group-hover:opacity-100 transition-opacity"></div>
-
-                    <div>
-                        <!-- 모바일에서는 왼쪽 정렬, PC에서는 오른쪽 정렬을 유지하기 위해 반응형 flex-row 조정 -->
-                        <div class="flex items-center justify-between md:flex-row-reverse mb-4 md:mb-6">
-                            <div class="cyber-badge bg-[#ff5500]/10 border border-[#ff5500]/50 text-[#ff5500] px-3 md:px-4 py-1 text-[10px] md:text-xs cyber-font font-bold">
-                                <span class="lang-text" data-ko="개발 소프트웨어" data-en="DEVELOPMENT SOFTWARE">개발 소프트웨어</span>
-                            </div>
-                            <div class="w-2 h-2 md:w-3 md:h-3 bg-[#ff5500] shadow-[0_0_10px_#ff5500] animate-pulse"></div>
-                        </div>
-                        
-                        <h2 class="text-3xl md:text-5xl font-black orbitron mb-2 text-white md:text-right">
-                            <span class="text-transparent bg-clip-text bg-gradient-to-l from-[#ff5500] to-[#ff003c] text-glow-orange text-2xl md:text-4xl block md:inline">Smart AI Agent</span>
-                            <span class="md:hidden"> </span><br class="hidden md:block"/> K-Chain
-                        </h2>
-                        
-                        <h3 class="text-[#ff5500] text-sm md:text-lg cyber-font mb-4 md:mb-6 md:text-right lang-text"
-                            data-ko="농식품 공급망 아키텍처"
-                            data-en="Agri-Food Supply Chain Architecture">
-                            농식품 공급망 아키텍처
-                        </h3>
-                        
-                        <p class="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-md md:ml-auto md:text-right lang-text"
-                           data-ko="물류 및 유통을 위한 첨단 물류 엔진. 원장 기술과 예측 AI를 사용하여 데이터 무결성을 보장하고, 출처를 추적하며, 공급 경로를 최적화합니다."
-                           data-en="Advanced logistics engine for distribution. Ensures data integrity, tracks provenance, and optimizes supply routes using ledger technology and predictive AI.">
-                            물류 및 유통을 위한 첨단 물류 엔진. 원장 기술과 예측 AI를 사용하여 데이터 무결성을 보장하고, 출처를 추적하며, 공급 경로를 최적화합니다.
-                        </p>
-                    </div>
-
-                    <div class="mt-6 md:mt-8 relative z-10 flex items-center justify-between border-t border-[#ff5500]/20 pt-4 md:pt-6 flex-row-reverse md:flex-row">
-                        <span class="text-[#ff5500] text-sm md:text-base cyber-font font-bold flex items-center gap-2 md:group-hover:-translate-x-2 transition-transform hidden md:flex">
-                            &larr; <span class="lang-text" data-ko="상세 정보" data-en="DETAILS">상세 정보</span>
-                        </span>
-                        
-                        <span class="text-[#ff5500] text-sm md:text-base cyber-font font-bold flex items-center gap-2 md:group-hover:translate-x-2 transition-transform md:hidden">
-                            <span class="lang-text" data-ko="상세 정보" data-en="DETAILS">상세 정보</span> &rarr;
-                        </span>
-
-                        <div class="flex gap-2 md:gap-3">
-                            <span class="text-[10px] md:text-xs text-[#ff5500] cyber-font border border-[#ff5500]/30 bg-[#ff5500]/5 px-2 py-1">v.2.1.5</span>
-                            <span class="text-[10px] md:text-xs text-[#ff5500] cyber-font border border-[#ff5500]/30 bg-[#ff5500]/5 px-2 py-1">DEV_READY</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
-
-        </div>
-    </main>
-
-    <footer class="relative z-10 border-t border-[#1c3553] bg-[#0a0a0f]/80 backdrop-blur-md mt-auto">
-        <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-6 md:py-8">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[10px] sm:text-xs md:text-sm text-gray-400 cyber-font">
-                <div class="flex flex-col gap-1 md:gap-2">
-                    <p class="text-gray-300 font-bold mb-1">드래곤아이즈 주식회사 <span class="text-[#2e8555]">DragonEyes Inc.</span></p>
-                    <p>대표이사: 정미옥 | 사업자등록번호: 238-86-03926</p>
-                    <p class="mt-3 space-x-3 text-xs"><a href="/about.html" class="hover:text-white">회사소개</a><span>|</span><a href="/partners.html" class="hover:text-white">파트너보기</a><span>|</span><a href="/terms.html" class="hover:text-white">이용약관</a><span>|</span><a href="/privacy.html" class="hover:text-white">개인정보처리방침</a><span>|</span><a href="/refund.html" class="hover:text-white">결제·환불정책</a><span>|</span><a href="https://app.dragoneyes.co.kr/" class="hover:text-white">직원·파트너 로그인</a></p>
-                    <p>서울특별시 동작구 시흥대로 606, 오피스동 411호 (신대방동, 동작 협성휴포레 시그니처)</p>
-                    <p class="text-[#0ff] mt-1 md:mt-2">TEL: 070-5100-0994 | EMAIL: support@dragoneyes.co.kr</p>
-                </div>
-                <div class="text-left md:text-right mt-2 md:mt-0">
-                    <p class="text-gray-500">&copy; 2026 DragonEyes Inc. All rights reserved.</p>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // --- Translation Toggle Logic ---
-        let currentLang = 'ko';
-        const toggleBtn = document.getElementById('langToggleBtn');
-        const currentLangLabel = document.getElementById('currentLangLabel');
-        const targetLangLabel = document.getElementById('targetLangLabel');
-
-        toggleBtn.addEventListener('click', () => {
-            currentLang = currentLang === 'en' ? 'ko' : 'en';
-            
-            currentLangLabel.innerText = currentLang === 'ko' ? 'KR' : 'EN';
-            targetLangLabel.innerText = currentLang === 'ko' ? 'EN' : 'KR';
-            
-            const textElements = document.querySelectorAll('.lang-text');
-            textElements.forEach(el => {
-                el.style.opacity = 0;
-                setTimeout(() => {
-                    el.innerHTML = el.getAttribute(`data-${currentLang}`);
-                    el.style.opacity = 1;
-                }, 200);
-            });
-        });
-
-        document.head.insertAdjacentHTML('beforeend', '<style>.lang-text { transition: opacity 0.2s ease-in-out; }</style>');
-
-        // --- Matrix Digital Rain Effect ---
-        const canvas = document.getElementById('matrix-canvas');
-        const ctx = canvas.getContext('2d');
-
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
-        // 모바일 기기 성능 최적화를 위한 폰트 사이즈 가변 적용
-        const fontSize = window.innerWidth < 768 ? 20 : 14; 
-        const columns = canvas.width / fontSize;
-        const drops = [];
-
-        for(let x = 0; x < columns; x++) {
-            drops[x] = 1;
-        }
-
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.font = fontSize + 'px "Share Tech Mono"';
-
-            for(let i = 0; i < drops.length; i++) {
-                const text = chars.charAt(Math.floor(Math.random() * chars.length));
-                
-                if(i < columns / 2) {
-                    ctx.fillStyle = Math.random() > 0.95 ? '#fff' : '#0ff';
-                } else {
-                    ctx.fillStyle = Math.random() > 0.95 ? '#fff' : '#ff5500';
-                }
-
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        // 모바일 배터리 절약을 위해 프레임 레이트 소폭 조정 (50ms -> 60ms)
-        setInterval(drawMatrix, 60);
-
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                this.style.transform = 'scale(0.98)';
-                setTimeout(() => {
-                    this.style.transform = '';
-                }, 150);
-                console.log('Navigating to:', this.getAttribute('href'));
-            });
-        });
-    </script>
+<section class="try" id="try"><div class="w">
+  <div><h2>설명보다 직접 써 보는 편이 빠릅니다.</h2><p>휴대폰으로 QR을 찍으면 체험 계정으로 바로 들어갑니다. 가입은 필요 없습니다.</p>
+    <div class="btns"><a class="pill gr lg" href="https://app.dragoneyes.co.kr/event?c=8c5fee4016" target="_blank" rel="noopener">라이브 체험하기</a><a class="pill wh lg" href="/inquiry.html">도입 문의</a></div></div>
+  <div class="qr"><img src="/img/qr_live.png" alt="라이브 체험 QR"><span>라이브 체험</span></div>
+</div></section>
+</main>
+<footer id="foot"><div class="w">
+  <div><img src="/assets/logo_mark.png" alt="드래곤아이즈"><p class="co"><span>드래곤아이즈 주식회사</span><span>대표이사 정미옥</span><span>사업자등록번호 238-86-03926</span></p><p class="co"><span>서울특별시 동작구 시흥대로 606, 오피스동 411호</span><span>대표전화 070-5100-0994</span><span>support@dragoneyes.co.kr</span></p><p class="cr">© 2026 드래곤아이즈 주식회사</p><p class="cr ai">사진은 이해를 돕기 위해 AI로 만든 연출 이미지입니다.</p></div>
+  <nav aria-label="바닥 메뉴"><a href="/about.html">회사소개</a><a href="/activities.html">회사 활동</a><a href="/inquiry.html">도입 안내</a><a href="/apply.html">일자리 지원</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보처리방침</a><a href="/refund.html">결제 및 환불정책</a></nav>
+</div></footer>
+<a class="fab pill gr lg" href="/inquiry.html">도입 문의</a>
+<script src="/data/activities.js?v=8db7c3f9"></script>
+<script src="/site.js?v=8db7c3f9"></script>
+<script>DE.recent(document.getElementById("recent"),3)</script>
 </body>
 </html>
