@@ -7,7 +7,7 @@
   // 비어 있으면 대표 이메일로 연결됩니다.
   var LINKS = {
     inquiry: '/inquiry.html#ask',   // 도입 문의 신청: 도입 문의 쪽의 안내 메일 신청 칸
-    apply: '',     // 모니터링 일자리 지원서 작성 (앱의 지원 화면과 연결할 자리)
+    apply: 'https://app.dragoneyes.co.kr/apply',     // 모니터링 일자리 지원서 작성: 앱의 지원 화면
     esg: ''        // ESG 컨설팅 문의 (ESG 문의 양식과 연결할 자리)
   };
   [].forEach.call(document.querySelectorAll('[data-go]'), function (a) {
