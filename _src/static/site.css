@@ -506,11 +506,6 @@ section.act{padding:84px 0 80px}
 .eg-lg span{display:inline-flex;align-items:center;gap:7px}
 .eg-lg i,.eg-wlist i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
 .eg-lg b{font-weight:700;color:var(--ink);margin-left:2px}
-.eg-asia{display:grid;grid-template-columns:11fr 13fr;gap:48px;align-items:start;margin-top:36px}
-.eg-asia .eg-map{position:sticky;top:84px;background:#EEF2F1;border-radius:22px;overflow:hidden}
-.eg-asia .eg-lg{margin:0;padding:15px 22px 17px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:0 0 22px 22px}
-.eg-asia .land path{fill:#DCE2E0}
-.eg-asia .labs text{font-size:19px}.eg-asia .labs text.kr{font-size:22px}.eg-asia .labs line{stroke-width:1}
 .eg-tb{border-top:1px solid var(--ink)}
 .eg-r{display:grid;grid-template-columns:96px 92px 1fr 168px;gap:14px;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--line)}
 .eg-r b{font-size:16.5px;letter-spacing:-.02em;font-weight:700}
@@ -543,7 +538,25 @@ section.act{padding:84px 0 80px}
 .eg-wlist>div{padding:20px 0 0}
 .eg-wlist b{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:700}
 .eg-wlist b u{text-decoration:none;font-weight:550;color:#8FA2B8;font-size:14px;margin-left:2px}
-.eg-wlist p{font-size:14.5px;line-height:1.7;color:#B9C5D2;margin-top:8px}
+.eg-wlist dl{margin:12px 0 0}
+.eg-wlist dl div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:6px 0;border-top:1px solid rgba(255,255,255,.09)}
+.eg-wlist dt{font-size:13.5px;font-weight:650;color:#8FA2B8;line-height:1.8}
+.eg-wlist dd{margin:0;font-size:14.5px;line-height:1.7;color:#D5DEE8}
+/* 아시아 ~ 오세아니아 표: 글로벌 현황 안에 접어 둠 */
+.eg-more{margin-top:30px;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
+.eg-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;font-size:17.5px;font-weight:700;letter-spacing:-.02em}
+.eg-more summary::-webkit-details-marker{display:none}
+.eg-more summary::after{content:"펼치기";font-size:13.5px;font-weight:600;color:#132238;background:#2FCB9B;border-radius:99px;padding:5px 13px;flex:none}
+.eg-more[open] summary::after{content:"접기";background:transparent;color:#B9C5D2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.eg-more summary u{text-decoration:none;font-weight:550;color:#8FA2B8;font-size:14px;margin-left:4px}
+.eg-more .eg-tb{border-top-color:rgba(255,255,255,.4);margin-bottom:10px}
+.eg-world .eg-r{grid-template-columns:128px 112px 1fr 320px;border-bottom-color:rgba(255,255,255,.13)}
+.eg-world .eg-r b{color:#fff}.eg-world .eg-r p{color:#B9C5D2}.eg-world .eg-r em{color:#D5DEE8}
+.eg-world .eg-r.h b,.eg-world .eg-r.h p,.eg-world .eg-r.h em,.eg-world .eg-r.h span{color:#8FA2B8}
+.eg-world .eg-s{color:#D5DEE8}
+.eg-world .eg-g{color:#2FCB9B;border-bottom-color:rgba(255,255,255,.13)}
+.eg-world .eg-r b small{color:#8FA2B8}
+.eg-world .eg-r.kr{background:rgba(47,203,155,.13)}
 .eg-world .eg-n{color:#8FA2B8;max-width:none}
 .eg-also{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 36px;margin-top:34px;border-top:1px solid rgba(255,255,255,.22)}
 .eg-also div{padding:20px 0 4px}
@@ -579,10 +592,9 @@ section.act{padding:84px 0 80px}
   .eg-next time{font-size:40px}
   .eg-facts{grid-template-columns:1fr 1fr;gap:0 18px}.eg-facts span{font-size:15.5px}
   .ad-rows.eg-now div{grid-template-columns:1fr;gap:4px;padding:15px 2px}
-  .eg-asia{grid-template-columns:1fr;gap:22px;margin-top:24px}.eg-asia .eg-map{position:static;border-radius:16px}
-  .eg-asia .labs text{font-size:23px}.eg-asia .labs text.kr{font-size:26px}.eg-asia .eg-lg{padding:12px 14px 14px;gap:6px 14px;font-size:13px}
-  .eg-r{grid-template-columns:1fr auto;gap:3px 10px;padding:13px 2px}.eg-r.h{display:none}
-  .eg-r p,.eg-r em{grid-column:1/-1}.eg-r em{color:var(--mute)}
+  .eg-r,.eg-world .eg-r{grid-template-columns:1fr auto;gap:3px 10px;padding:13px 2px}.eg-r.h{display:none}
+  .eg-r p,.eg-r em{grid-column:1/-1}.eg-r em{color:var(--mute)}.eg-world .eg-r em{color:#8FA2B8}
+  .eg-more summary{font-size:16px;padding:15px 0}
   .eg-r.kr{margin:0 -8px;padding-left:10px;padding-right:10px}
   .eg-world{margin-top:48px;padding:40px 0 30px;border-radius:20px}.eg-world h2{font-size:27px}.eg-wl{font-size:15.5px}
   .eg-world .eg-map{margin:24px -14px 0}.eg-world .labs text,.eg-world .labs text.kr{font-size:34px}.eg-world .labs line{stroke-width:2}

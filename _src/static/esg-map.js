@@ -101,23 +101,11 @@
     { iso: 'KOR', at: [127.8, 36.4], dx: 46, dy: -34, anchor: 'start' },
     { iso: 'USA-CA', at: [-121.6, 36.6], dx: -34, dy: 52, anchor: 'end', text: '캘리포니아주' }   // 좁은 화면의 큰 글자에서도 일본, 대한민국 이름표와 겹치지 않는 자리
   ] };
-  var ASIA = {
-    box: [58, -47, 181, 54], center: 119.5, W: 640, clip: true, dot: 5.5, labels: [
-      { iso: 'KOR', at: [127.8, 36.4], dx: 26, dy: -30, anchor: 'start' }, { iso: 'JPN', at: [138.8, 36.2], dx: 30, dy: 12, anchor: 'start' },
-      { iso: 'CHN', at: [103, 34.5] }, { iso: 'IND', at: [79, 21.5] }, { iso: 'AUS', at: [134, -25.5] }, { iso: 'MNG', at: [103.5, 46.2] },
-      { iso: 'IDN', at: [117, -12.4] }, { iso: 'PAK', at: [70.5, 29] },
-      { iso: 'TWN', at: [121, 23.7], dx: 36, dy: 2, anchor: 'start' }, { iso: 'HKG', at: [114.2, 22.3], dx: 8, dy: 36, anchor: 'start' },
-      { iso: 'PHL', at: [122.6, 12.2], dx: 36, dy: 6, anchor: 'start' }, { iso: 'VNM', at: [108.9, 12.2], dx: 12, dy: 34, anchor: 'start' },
-      { iso: 'THA', at: [100.6, 15.6], dx: -44, dy: 14, anchor: 'end' }, { iso: 'MYS', at: [102, 4.4], dx: -46, dy: 22, anchor: 'end' },
-      { iso: 'SGP', at: [103.8, 1.35], dx: -36, dy: 52, anchor: 'end' }, { iso: 'LKA', at: [79.2, 6.6], anchor: 'end' },
-      { iso: 'NZL', at: [172.5, -41.5], dx: -8, dy: -44 }
-    ]
-  };
-  // ── 범례 숫자, 아시아 ~ 오세아니아 표, 국내 일정 ─────────────────────────────
+  // ── 범례 숫자, 아시아 ~ 오세아니아 표, 국내 일정, 글로벌 현황 목록 ─────────────────────────────
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   [].forEach.call(document.querySelectorAll('[data-esg-count]'), function (e) {
     var k = e.getAttribute('data-esg-count'), asia = e.hasAttribute('data-asia');
-    e.textContent = D.countries.filter(function (c) { return c.s === k && (!asia || c.asia); }).length;
+    e.textContent = D.countries.filter(function (c) { return (k === '*' || c.s === k) && (!asia || c.asia); }).length;
   });
   [].forEach.call(document.querySelectorAll('[data-esg-asof]'), function (e) { e.textContent = D.asof || ''; });
   var tb = document.getElementById('eg-asia-rows');
@@ -138,16 +126,23 @@
   fill('eg-kr-facts', (K.facts || []).map(function (k) { return '<li><b>' + esc(k.t) + '</b><span>' + esc(k.x) + '</span></li>'; }).join(''));
   fill('eg-kr-now', (K.now || []).map(function (k) { return '<div><b>' + esc(k.t) + '</b><span><strong>' + esc(k.who) + '</strong>' + esc(k.x) + '</span></div>'; }).join(''));
   [].forEach.call(document.querySelectorAll('[data-esg-src]'), function (e) { e.textContent = (D.src || {})[e.getAttribute('data-esg-src')] || ''; });
+  // 글로벌 현황 목록: 현황마다 권역 순서로 나라 이름을 묶어 보여 줍니다
   var wl = document.getElementById('eg-world-list');
   if (wl) {
     wl.innerHTML = ['A', 'B', 'C'].map(function (k) {
-      var L = D.countries.filter(function (c) { return c.s === k; }), seen = {}, names = [];
-      L.forEach(function (c) { var g = c.grp || c.ko; if (!seen[g]) { seen[g] = 1; names.push(g); } });
-      return '<div><b><i class="s' + k + '"></i>' + LABEL[k] + '<u>' + L.length + '곳</u></b><p>' + names.map(esc).join(', ') + '</p></div>';
+      var L = D.countries.filter(function (c) { return c.s === k; });
+      var rows = (D.regions || []).map(function (r) {
+        var seen = {}, names = [];
+        L.forEach(function (c) { if (c.g !== r[0]) return; var g = c.grp || c.ko; if (!seen[g]) { seen[g] = 1; names.push(g); } });
+        return names.length ? '<div><dt>' + esc(r[1]) + '</dt><dd>' + names.map(esc).join(', ') + '</dd></div>' : '';
+      }).join('');
+      return '<div><b><i class="s' + k + '"></i>' + LABEL[k] + '<u>' + L.length + '곳</u></b><dl>' + rows + '</dl></div>';
     }).join('');
   }
+  var more = document.getElementById('asia');
+  if (more && location.hash === '#asia') more.open = true;   // 예전 주소(#asia)로 오면 표를 펼쳐 둠
 
-  var targets = [['map-world', WORLD], ['map-asia', ASIA]].filter(function (t) { return document.getElementById(t[0]); });
+  var targets = [['map-world', WORLD]].filter(function (t) { return document.getElementById(t[0]); });
   if (!targets.length) return;
   fetch(SRC).then(function (r) { return r.json(); }).then(function (topo) {
     targets.forEach(function (t) { draw(document.getElementById(t[0]), topo, t[1]); });
