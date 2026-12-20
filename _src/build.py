@@ -35,7 +35,7 @@ PRIVACY_PREV = 'v1.0(2026년 7월 19일 시행)'
 # 새 사이트에서 쓰지 않는 옛 파일 — 공개 위치로 만들 때 지웁니다(2026-12-10 결정). 미리보기(_site)에는 영향이 없습니다.
 OBSOLETE = ['style.css', 'assets/img/dragoneyes_alt.webp', 'assets/img/dragoneyes_card.webp', 'assets/img/kchain_card.webp']
 
-NAV = [('mon', '모니터링', '/products/dragoneyes/'), ('esg', 'ESG 컨설팅', '/products/esg/'), ('studio', '스튜디오', '/products/studio/'),
+NAV = [('mon', '모니터링', '/products/dragoneyes/'), ('esg', 'C&amp;C OntoESG AI', '/products/esg/'), ('studio', '스튜디오', '/products/studio/'),
        ('kchain', 'K-Chain', '/products/kchain/'), ('pt', '파트너십', '/partners.html'), ('act', '회사 활동', '/activities.html'), ('about', '회사소개', '/about.html')]
 FOOT = [('회사소개', '/about.html'), ('회사 활동', '/activities.html'), ('도입 안내', '/inquiry.html'), ('일자리 지원', '/apply.html'),
         ('이용약관', '/terms.html'), ('개인정보처리방침', '/privacy.html'), ('결제 및 환불정책', '/refund.html')]
@@ -57,19 +57,19 @@ RECENT_JS = '<script>DE.recent(document.getElementById("recent"),3)</script>'
 # path: 공개 주소 / src: 본문 파일 / nav: 메뉴에서 켜질 항목 / cta: 머리와 모바일 아래 단추 / pre, post: site.js 앞뒤에 넣을 스크립트
 PAGES = [
     dict(path='/', src='home.html', title='드래곤아이즈 | 사람과 함께 일하는 AI Agent 솔루션',
-         desc='드래곤아이즈는 사람과 함께 일하는 AI Agent 솔루션을 만듭니다. 취약계층 재택 일자리를 만드는 온라인 모니터링과 ESG 컨설팅, 스튜디오, K-Chain을 소개합니다.',
+         desc='드래곤아이즈는 사람과 함께 일하는 AI Agent 솔루션을 만듭니다. 취약계층 재택 일자리를 만드는 온라인 모니터링과 ESG 솔루션 C&C OntoESG AI, 스튜디오, K-Chain을 소개합니다.',
          pre=['/data/activities.js'], post=RECENT_JS),
     dict(path='/products/dragoneyes/', src='monitoring.html', nav='mon', title='드래곤아이즈 모니터링 | 드래곤아이즈',
          desc='AI Agent가 찾고 장애인과 시니어 재택 요원이 판정하는 온라인 모니터링입니다. 온라인 안전 모니터링에 더해 우리회사 키워드 모니터링까지 맡길 수 있습니다.'),
-    dict(path='/products/esg/', src='esg.html', nav='esg', cta=('ESG 컨설팅 문의', '#ask'), title='드래곤아이즈 ESG 컨설팅 | 드래곤아이즈',
-         desc='드래곤아이즈 ESG 플랫폼은 국제 표준을 준수하고, 최고 수준의 ESG 전문가들이 컨설턴트로 참여합니다. 국내 공시 의무화 일정과 나라별 공시 현황, 기업에 맞춘 세 가지 컨설팅을 안내합니다.',
+    dict(path='/products/esg/', src='esg.html', nav='esg', cta=('ESG 컨설팅 문의', '#ask'), title='C&C OntoESG AI · ESG 컨설팅 | 드래곤아이즈',
+         desc='드래곤아이즈 주식회사의 ESG 솔루션 C&C OntoESG AI는 국제 표준을 준수하고, 최고 수준의 ESG 전문가들이 컨설턴트로 참여합니다. 국내 공시 의무화 일정과 나라별 공시 현황, 기업에 맞춘 세 가지 컨설팅을 안내합니다.',
          pre=['/data/esg_world.js'], post='<script src="/esg-map.js?v={v}"></script>'),
     dict(path='/products/studio/', src='studio.html', nav='studio', cta=('스튜디오 문의', '#ask'), title='드래곤아이즈 스튜디오 | 드래곤아이즈',
          desc='아마추어 작가가 자기 이야기를 드라마, 영화, 쇼츠의 가이드 영상으로 만들어 볼 수 있는 서비스입니다.'),
     dict(path='/products/kchain/', src='kchain.html', nav='kchain', cta=('K-Chain 문의', '#ask'), title='K-Chain | 드래곤아이즈',
          desc='농수산물 유통의 통합 거버넌스 서비스입니다. 생산자부터 소비자, 국세청과 지자체까지 모든 관계자를 전자 전표로 잇습니다.'),
     dict(path='/partners.html', src='partners.html', nav='pt', cta=('파트너십 문의', '#ask'), title='파트너십 | 드래곤아이즈',
-         desc='전국 17개 시·도에서 드래곤아이즈 모니터링과 ESG 컨설팅을 함께 제안할 총판과 파트너를 찾습니다.'),
+         desc='전국 17개 시·도에서 드래곤아이즈 모니터링과 C&C OntoESG AI를 함께 제안할 총판과 파트너를 찾습니다.'),
     dict(path='/activities.html', src='activities.html', nav='act', title='회사 활동 | 드래곤아이즈',
          desc='드래곤아이즈의 협약과 행사, 보도 소식을 날짜순으로 기록합니다.', pre=['/data/activities.js'], post=ACT_JS),
     dict(path='/about.html', src='about.html', nav='about', title='회사소개 | 드래곤아이즈',
