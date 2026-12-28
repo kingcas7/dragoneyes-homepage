@@ -133,7 +133,7 @@ a.t:hover .go{background:var(--navy);box-shadow:none}a.t:hover .go path{stroke:#
 
 /* ESG 컨설팅 */
 .esg{background:var(--sand);padding:84px 0 0;overflow:hidden;--pl:#D9CFBD}
-.esg .w{display:grid;grid-template-columns:6fr 5fr;gap:72px;align-items:stretch}
+.esg>.w{display:grid;grid-template-columns:6fr 5fr;gap:72px;align-items:stretch}
 .esg .txt{padding-bottom:84px}
 .pts{margin:30px 0 30px;border-top:1px solid var(--pl,#D5DCDA)}
 .pts div{display:grid;grid-template-columns:210px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--pl,#D5DCDA)}
@@ -224,7 +224,7 @@ footer nav{display:flex;gap:20px;font-weight:550;color:var(--ink)}
   .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid #C9D2CF;margin-top:26px}
   .steps li{padding:0 0 22px 22px}.steps li::before{left:-5px;top:6px}.steps p{max-width:none}
   .list a{grid-template-columns:1fr 26px;gap:4px 12px;padding:16px 2px}.list h3{font-size:20px}.list p{grid-column:1;font-size:15.5px}.list svg{grid-row:1/3;grid-column:2}
-  .esg{padding-top:48px}.esg .w{grid-template-columns:1fr;gap:0}.esg .txt{padding-bottom:36px}
+  .esg{padding-top:48px}.esg>.w{grid-template-columns:1fr;gap:0}.esg .txt{padding-bottom:36px}
   .pts div{grid-template-columns:1fr;gap:2px}
   .more{padding:48px 0}.two{grid-template-columns:1fr;margin-top:24px}.two article,.two article+article{padding:24px 0 30px;border-left:0}.two article+article{border-top:1px solid var(--line)}
   .two h3+p{min-height:0}.two .pts div{grid-template-columns:1fr}
@@ -748,3 +748,125 @@ main section[id]{scroll-margin-top:76px}
   .fab{max-width:420px;margin:0 auto}
 }
 @media(max-width:900px){.top.open~.fab{display:none}}
+
+/* ── 왜 ESG 경영보고서를 만들어야 합니까(_why.html). 첫 화면 ESG 구역 맨 위와 ESG 쪽이 같은 원본을 씁니다. 접두어 why-, w9- ──
+   기본은 아홉 단계가 모두 펼쳐진 목록(스크립트가 꺼진 때). 스크립트가 켜지면(.why.js) 넓은 화면은 가로 단계 줄, 좁은 화면은 접히는 목록. */
+.why{margin:64px 12px 0;border-radius:26px;background:var(--navy);color:#fff;padding:64px 0 56px}
+.esg.wy{padding-top:0}.esg.wy>.w{padding-top:84px}
+.esg>.why{margin-top:12px}
+.why-pre{font-size:14.5px;font-weight:650;color:#6FD9B0}
+/* 첫 화면 사진 바로 아래의 한 줄 안내 — 아래 '왜 ESG 경영보고서를 만들어야 합니까' 구역으로 갑니다 */
+.whyto{display:block;margin:8px 12px 0;border-radius:18px;background:var(--navy);color:#fff}
+.whyto .w{display:flex;align-items:center;gap:6px 18px;padding-top:16px;padding-bottom:16px}
+.whyto i{font-style:normal;font-size:13.5px;font-weight:650;color:#6FD9B0}
+.whyto b{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.whyto em{display:flex;align-items:center;gap:7px;margin-left:auto;font-style:normal;font-size:14.5px;font-weight:650;white-space:nowrap;transition:color .15s}
+.whyto:hover em{color:#6FD9B0}
+.whyto:focus-visible,.w9-b:focus-visible{outline:2px solid #6FD9B0;outline-offset:3px}
+.w9-nx:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.why h2{font-size:38px;line-height:1.25;letter-spacing:-.03em;font-weight:720;margin-top:8px}
+.why h2 span{display:block;color:#8FA2B8}
+.why-l{font-size:17px;line-height:1.7;color:#B9C5D2;max-width:800px;margin-top:16px}
+.w9-hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:50px}
+.w9-hd h3,.why-how h3{font-size:23px;letter-spacing:-.025em;font-weight:700}
+.w9-hd span{display:none;font-size:14px;color:#8FA2B8}
+.why.js .w9-hd span{display:block}
+.w9{margin-top:24px}
+.w9-g{font-size:13.5px;font-weight:650;color:#6FD9B0;margin:30px 0 10px}
+.w9-g.g1{margin-top:0}
+.w9-b{display:flex;align-items:baseline;gap:12px;width:100%;padding:15px 2px;border:0;border-top:1px solid rgba(255,255,255,.22);border-radius:0;background:none;color:inherit;font:inherit;text-align:left}
+.w9-b i{font-style:normal;font-size:19px;font-weight:720;color:#2FCB9B;font-variant-numeric:tabular-nums}
+.w9-b span{font-size:17.5px;font-weight:650;letter-spacing:-.02em}
+.w9-p{background:#fff;color:var(--ink);border-radius:18px;padding:24px 22px 22px;margin:2px 0 18px}
+.w9-tx>b{display:block;font-size:13.5px;font-weight:650;color:var(--green)}
+.w9-tx h4{font-size:27px;line-height:1.3;letter-spacing:-.03em;font-weight:720;margin-top:4px;text-wrap:balance}
+.w9-tx p{font-size:16.5px;line-height:1.7;color:#4B5C70;margin-top:10px}
+.w9-nx{display:none}
+.why.js .w9-nx{display:inline-block;margin-top:20px;padding:0 0 2px;border:0;border-radius:0;background:none;font:inherit;font-size:15.5px;font-weight:650;color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink);cursor:pointer}
+.why.js .w9-nx:hover{color:var(--green);box-shadow:inset 0 -1px 0 var(--green)}
+.w9-ex{background:var(--mist);border-radius:14px;padding:18px 20px 20px;margin-top:20px}
+.w9-eh{display:flex;align-items:baseline;gap:8px;padding-bottom:11px;margin-bottom:14px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:650;color:#2B3D52}
+.w9-eh em{margin-left:auto;font-style:normal;font-weight:500;font-size:12.5px;color:var(--mute)}
+.w9-li{list-style:none}
+.w9-li li{position:relative;padding:7px 0 7px 27px;font-size:16.5px;font-weight:650;letter-spacing:-.01em;line-height:1.45;color:#22344A}
+.w9-li li::before{content:"";position:absolute;left:0;top:10px;width:17px;height:17px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 8.2l2.2 2.2 4.6-4.8' stroke='%23fff' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px}
+.w9-li small{margin-left:9px;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
+.w9-li.sm{margin-top:14px;padding-top:8px;border-top:1px solid var(--line)}
+.w9-li.sm li{font-size:15.5px;font-weight:600}
+.w9-ch{display:flex;flex-wrap:wrap;gap:7px}
+.w9-ch span{font-size:14px;font-weight:650;padding:6px 13px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #CFD8D5;color:#22344A}
+.w9-q{font-size:16px;line-height:1.7;color:#22344A}
+.w9-q small{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
+.w9-tb{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.w9-tb th,.w9-tb td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:600;color:#22344A}
+.w9-tb th:first-child{text-align:left;font-weight:550;color:#2B3D52}
+.w9-tb th+th,.w9-tb td{padding-left:12px}
+.w9-tb small{margin-left:7px;font-size:12.5px;font-weight:500;color:var(--mute)}
+.w9-tb thead th{padding-top:0;font-size:12.5px;font-weight:600;color:var(--mute)}
+.w9-tb thead th:first-child{color:var(--mute);font-weight:600}
+.w9-tb tbody tr:last-child th,.w9-tb tbody tr:last-child td{border-bottom:0;padding-bottom:0;font-weight:750;color:var(--ink)}
+.w9-dl div{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.w9-dl div:first-child{padding-top:0}.w9-dl div:last-child{border-bottom:0;padding-bottom:0}
+.w9-dl dt{font-size:13.5px;font-weight:650;color:var(--green)}
+.w9-dl dd{font-size:16px;font-weight:600;color:#22344A}
+.w9-tr{display:grid;grid-template-columns:138px 1fr;gap:24px;align-items:end}
+.w9-bars{display:flex;align-items:flex-end;gap:10px;height:118px;padding-top:22px}
+.w9-bars i{position:relative;flex:1;height:var(--h);border-radius:6px 6px 0 0;background:#BFE3D3;font-style:normal}
+.w9-bars i.on{background:var(--green)}
+.w9-bars b{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:12px;font-weight:650;color:#40536B;font-variant-numeric:tabular-nums}
+.why-n{font-size:13.5px;color:#8FA2B8;margin-top:14px}
+.why-how{margin-top:52px}
+.why-how ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:20px}
+.why-how li{border-top:1px solid rgba(255,255,255,.3);padding:17px 4px 0 0}
+.why-how i{font-style:normal;font-size:14px;font-weight:650;color:#6FD9B0}
+.why-how b{display:block;font-size:20.5px;line-height:1.4;letter-spacing:-.02em;margin-top:5px}
+.why-how p{font-size:15.5px;line-height:1.7;color:#B4C1D0;margin-top:8px}
+.why-b{margin-top:40px;align-items:center;gap:12px 22px}
+.why .txl{box-shadow:inset 0 -1px 0 rgba(255,255,255,.7)}
+.why .txl:hover{color:#6FD9B0;box-shadow:inset 0 -1px 0 #6FD9B0}
+@media(min-width:901px){
+  .w9-p{display:grid;grid-template-columns:5fr 6fr;gap:52px;align-items:center;padding:34px 38px;border-radius:20px}
+  .w9-ex{margin-top:0;padding:22px 24px 24px}
+  .why.js .w9{display:grid;grid-template-columns:repeat(9,1fr)}
+  .why.js .w9-g{grid-row:1;margin:0;padding-bottom:17px}
+  .why.js .g1{grid-column:1/6}.why.js .g2{grid-column:6/8;padding-left:18px}.why.js .g3{grid-column:8/10;padding-left:18px}
+  .why.js .w9-b{grid-row:2;grid-column:var(--i);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:auto;position:relative;padding:18px 16px 34px 0;border-top-color:rgba(255,255,255,.3);cursor:pointer}
+  .why.js .w9-b.gs{margin-left:18px}
+  .why.js .w9-b::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#5F7594;transition:background .15s,box-shadow .15s}
+  .why.js .w9-b i{display:block;font-size:28px;line-height:1.1;letter-spacing:-.03em;color:#5F7594;transition:color .15s}
+  .why.js .w9-b span{display:block;margin-top:8px;font-size:14.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:#B9C5D2;text-wrap:balance;transition:color .15s}
+  .why.js .w9-b:hover i{color:#9BE5CB}.why.js .w9-b:hover span{color:#fff}
+  .why.js .w9-b.on i{color:#2FCB9B}.why.js .w9-b.on span{color:#fff;font-weight:700}
+  .why.js .w9-b.on::before{background:#2FCB9B;box-shadow:0 0 0 5px rgba(47,203,155,.25)}
+  .why.js .w9-b.on::after{content:"";position:absolute;left:4px;bottom:0;border:11px solid transparent;border-top:0;border-bottom-color:#fff}
+  .why.js .w9-p{grid-row:3;grid-column:1/-1;margin:0;visibility:hidden}
+  .why.js .w9-p.on{visibility:visible}
+}
+@media(min-width:901px) and (max-width:1140px){
+  .why.js .w9-b i{font-size:25px}
+  .why.js .w9-b span{font-size:13.5px}
+  .w9-p{gap:36px;padding:30px 30px}
+}
+@media(max-width:900px){
+  .whyto{margin:12px 8px 0;border-radius:16px}
+  .whyto .w{flex-wrap:wrap;padding-top:14px;padding-bottom:15px}
+  .whyto i{width:100%;font-size:13px}.whyto b{font-size:17px}
+  .whyto em{font-size:0;gap:0}
+  .why{margin:48px 8px 0;border-radius:20px;padding:40px 0 34px}
+  .esg.wy>.w{padding-top:48px}.esg>.why{margin-top:8px}
+  .why h2{font-size:27px}.why-l{font-size:15.5px;margin-top:12px}
+  .w9-hd{display:block;margin-top:34px}.w9-hd h3,.why-how h3{font-size:20px}.w9-hd span{margin-top:4px;font-size:13.5px}
+  .w9{margin-top:18px}.w9-g{margin-top:24px}
+  .why.js .w9-b{cursor:pointer}
+  .why.js .w9-b::after{content:"";flex:none;align-self:center;margin-left:auto;width:9px;height:9px;border-right:2px solid #8FA2B8;border-bottom:2px solid #8FA2B8;transform:translateY(-3px) rotate(45deg)}
+  .why.js .w9-b.on::after{transform:translateY(2px) rotate(-135deg);border-color:#2FCB9B}
+  .why.js .w9-p{display:none}.why.js .w9-p.on{display:flex;flex-direction:column;align-items:flex-start}
+  .why.js .w9-tx{display:contents}.why.js .w9-ex{order:2;align-self:stretch}.why.js .w9-nx{order:3;margin-top:18px}   /* 좁은 화면: 다음 단계 단추는 예시를 읽은 다음에 */
+  .w9-p{padding:20px 18px 18px;border-radius:16px}
+  .w9-tx h4{font-size:22px}.w9-tx p{font-size:15.5px}
+  .w9-ex{padding:16px 16px 18px}
+  .w9-tr{grid-template-columns:1fr;gap:16px}.w9-bars{max-width:170px}
+  .w9-tb{font-size:14px}.w9-tb small{display:block;margin:1px 0 0}
+  .why-how{margin-top:36px}.why-how ol{grid-template-columns:1fr;gap:0;margin-top:14px}.why-how li{padding:14px 2px 16px}.why-how b{font-size:18.5px}
+  .why-b{margin-top:26px}
+}

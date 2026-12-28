@@ -64,10 +64,39 @@
     top.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
   }
+  // 아홉 단계(_why.html): 단추를 누르면 그 단계의 설명이 열립니다. 넓은 화면은 가로 단계 줄, 좁은 화면은 접히는 목록입니다.
+  // 스크립트가 꺼져 있으면 아홉 단계가 모두 펼쳐진 목록으로 보입니다.
+  [].forEach.call(document.querySelectorAll('.why'), function (sec) {
+    var bs = [].slice.call(sec.querySelectorAll('.w9-b')), ps = [].slice.call(sec.querySelectorAll('.w9-p'));
+    if (!bs.length || bs.length !== ps.length) return;
+    function show(i, moved) {
+      var b = bs[i], y = b.getBoundingClientRect().top;
+      bs.forEach(function (x, k) { x.classList.toggle('on', k === i); x.setAttribute('aria-expanded', k === i); ps[k].classList.toggle('on', k === i); });
+      var d = b.getBoundingClientRect().top - y;                 // 좁은 화면: 위쪽 설명이 접혀도 누른 단추가 제자리에 있게
+      if (d) window.scrollBy({ top: d, behavior: 'instant' });
+      if (moved) {
+        b.focus({ preventScroll: true });
+        var t = b.getBoundingClientRect().top;                   // 다음 단계로 넘어갈 때 그 단추가 화면 밖이면 보이는 자리로
+        if (t < 76 || t > window.innerHeight * .5) window.scrollBy({ top: t - 92, behavior: 'smooth' });
+      }
+    }
+    sec.classList.add('js');
+    bs.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+        if (k >= 0 && k < bs.length) { e.preventDefault(); show(k, true); }
+      });
+    });
+    [].forEach.call(sec.querySelectorAll('[data-next]'), function (n, i) {
+      n.addEventListener('click', function () { show((i + 1) % bs.length, true); });
+    });
+    show(0);
+  });
   // 모바일 아래 고정 단추: 화면에 다른 문의 단추나 바닥글이 보이는 동안에는 숨깁니다.
   var fab = document.querySelector('.fab');
   if (fab && 'IntersectionObserver' in window) {
-    var seen = [], stops = document.querySelectorAll('.hero .btns,.ad-top .btns,.ad-ask,.ad-doors,.try,.band,#foot');
+    var seen = [], stops = document.querySelectorAll('.hero .btns,.ad-top .btns,.why-b,.ad-ask,.ad-doors,.try,.band,#foot');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i >= 0) seen.splice(i, 1); });
       fab.classList.toggle('on', !seen.length);

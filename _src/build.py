@@ -8,6 +8,7 @@ _src/pages 의 본문에 공용 머리(메뉴)와 바닥글을 씌워 정적 파
 고치는 곳
   본문           _src/pages/*.html
   메뉴, 바닥글   이 파일의 NAV, FOOT, 그리고 shell()
+  왜 ESG 보고서인가  _src/pages/_why.html (첫 화면과 ESG 쪽이 같은 원본을 씁니다)
   모양           _src/static/site.css
   회사 활동      _src/static/data/activities.js
   ESG 공시 현황  _src/static/data/esg_world.js
@@ -196,6 +197,7 @@ def main():
     assert not publish or args.api == INVITE_API, '공개 파일에는 시험용 주소를 넣지 않습니다.'
     pmeta, pnote = privacy_dates(publish)
     kmap = (SRC / 'pages' / '_kmap.html').read_text(encoding='utf-8').strip()   # 우리나라 시·도 지도 — tools/make_kmap.py 로 만듭니다
+    why = (SRC / 'pages' / '_why.html').read_text(encoding='utf-8').strip()     # '왜 ESG 경영보고서를 만들어야 합니까' 구역 — 첫 화면과 ESG 쪽이 같이 씁니다
     out.mkdir(parents=True, exist_ok=True)
     st = SRC / 'static'
     h = hashlib.sha1()
@@ -215,6 +217,7 @@ def main():
     (out / 'data' / 'activities.js').write_text(js, encoding='utf-8')
     for p in PAGES:
         body = (SRC / 'pages' / p['src']).read_text(encoding='utf-8').replace('{LIVE}', LIVE).replace('{ESG_LOGIN}', ESG_LOGIN).replace('{INVITE_API}', args.api).replace('{APP}', APP).replace('{PRIVACY_META}', pmeta).replace('{PRIVACY_NOTE}', pnote).replace('{PRIVACY_PREV}', PRIVACY_PREV).replace('{KMAP}', kmap)
+        body = body.replace('{WHY}', why.replace('{ESG}', '' if p['path'] == '/products/esg/' else '/products/esg/'))   # ESG 쪽 안에서는 같은 쪽의 자리로, 다른 쪽에서는 ESG 쪽으로
         d = out / (p['path'].lstrip('/') + 'index.html' if p['path'].endswith('/') else p['path'].lstrip('/'))
         d.parent.mkdir(parents=True, exist_ok=True)
         d.write_text(shell(p, clean(body), v), encoding='utf-8')
